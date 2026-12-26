@@ -1,0 +1,8 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+artifacts/
+__pycache__/
+*.blend1
+unity/Assets/Blueprinter/Mods/starfront-art/Models/*.png

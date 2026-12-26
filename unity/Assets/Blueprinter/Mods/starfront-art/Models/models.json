@@ -1,0 +1,375 @@
+{
+ "models": [
+  {
+   "name": "SF_EyeballMk3",
+   "triangles": 14826,
+   "min": [
+    -12.23,
+    -1.93,
+    -4.992
+   ],
+   "max": [
+    12.23,
+    1.865,
+    4.992
+   ],
+   "materials": [
+    {
+     "name": "SF_EyeballMk3_tape_a",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_crumple_amber",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_antenna_face",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_plain",
+     "wrap": "Clamp",
+     "normal": false
+    },
+    {
+     "name": "SF_EyeballMk3_blanket_a",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_crumple_copper",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_blanket_b",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_blanket_c",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_radiator_marked",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_radiator",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_solar_a",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_solar_back",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_EyeballMk3_solar_white",
+     "wrap": "Clamp",
+     "normal": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "name": "SF_StrikeSatellite",
+   "triangles": 19982,
+   "min": [
+    -4.0,
+    -4.5,
+    -0.909
+   ],
+   "max": [
+    4.0,
+    4.5,
+    0.909
+   ],
+   "materials": [
+    {
+     "name": "SF_StrikeSatellite_rod_skin",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_StrikeSatellite_rack_fittings",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_StrikeSatellite_plain",
+     "wrap": "Clamp",
+     "normal": false
+    },
+    {
+     "name": "SF_StrikeSatellite_rack_metal",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_StrikeSatellite_crumple_amber",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_StrikeSatellite_radiator",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_StrikeSatellite_name_plate",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_StrikeSatellite_blanket_side",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_StrikeSatellite_crumple_copper",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_StrikeSatellite_crumple_black",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_StrikeSatellite_cells",
+     "wrap": "Clamp",
+     "normal": true
+    },
+    {
+     "name": "SF_StrikeSatellite_panel_back",
+     "wrap": "Clamp",
+     "normal": true
+    }
+   ],
+   "children": [
+    {
+     "name": "Exhaust",
+     "position": [
+      -0.0,
+      4.5,
+      -0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SF_Impactor",
+   "triangles": 826,
+   "min": [
+    -0.29,
+    -0.251,
+    -4.0
+   ],
+   "max": [
+    0.29,
+    0.251,
+    4.0
+   ],
+   "materials": [
+    {
+     "name": "SF_Impactor_rod_skin",
+     "wrap": "Clamp",
+     "normal": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "name": "SF_AsatMissile",
+   "triangles": 13841,
+   "min": [
+    -0.424,
+    -0.424,
+    -3.251
+   ],
+   "max": [
+    0.424,
+    0.424,
+    3.25
+   ],
+   "materials": [
+    {
+     "name": "SF_AsatMissile_plain",
+     "wrap": "Clamp",
+     "normal": false
+    },
+    {
+     "name": "SF_AsatMissile_asat_body",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatMissile_asat_aft_end",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatMissile_asat_fin",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatMissile_asat_raceway",
+     "wrap": "Repeat",
+     "normal": true
+    }
+   ],
+   "children": [
+    {
+     "name": "Exhaust",
+     "position": [
+      -0.0,
+      -0.0,
+      -3.25
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SF_AsatCarrier_Multirole1",
+   "triangles": 9856,
+   "min": [
+    -4.042,
+    -1.24,
+    -2.145
+   ],
+   "max": [
+    4.042,
+    -0.177,
+    1.74
+   ],
+   "materials": [
+    {
+     "name": "SF_AsatCarrier_Multirole1_plain",
+     "wrap": "Clamp",
+     "normal": false
+    },
+    {
+     "name": "SF_AsatCarrier_Multirole1_carrier_fairing",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatCarrier_Multirole1_carrier_cream",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatCarrier_Multirole1_carrier_forging",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatCarrier_Multirole1_carrier_strut",
+     "wrap": "Repeat",
+     "normal": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "name": "SF_AsatCarrier_Fighter1",
+   "triangles": 7616,
+   "min": [
+    -0.286,
+    0.177,
+    -1.6
+   ],
+   "max": [
+    0.286,
+    0.405,
+    1.22
+   ],
+   "materials": [
+    {
+     "name": "SF_AsatCarrier_Fighter1_plain",
+     "wrap": "Clamp",
+     "normal": false
+    },
+    {
+     "name": "SF_AsatCarrier_Fighter1_belly_carrier_fairing",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatCarrier_Fighter1_belly_carrier_cream",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatCarrier_Fighter1_belly_carrier_forging",
+     "wrap": "Repeat",
+     "normal": true
+    }
+   ],
+   "children": []
+  },
+  {
+   "name": "SF_LoftMissile",
+   "triangles": 13697,
+   "min": [
+    -0.285,
+    -0.285,
+    -2.2
+   ],
+   "max": [
+    0.285,
+    0.285,
+    2.2
+   ],
+   "materials": [
+    {
+     "name": "SF_LoftMissile_plain",
+     "wrap": "Clamp",
+     "normal": false
+    },
+    {
+     "name": "SF_LoftMissile_loft_body",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_LoftMissile_loft_aft_end",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_LoftMissile_loft_fin",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_LoftMissile_loft_cover",
+     "wrap": "Repeat",
+     "normal": true
+    }
+   ],
+   "children": [
+    {
+     "name": "Exhaust",
+     "position": [
+      -0.0,
+      -0.0,
+      -2.2
+     ]
+    }
+   ]
+  }
+ ]
+}
