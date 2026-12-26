@@ -41,6 +41,9 @@ class Fit(NamedTuple):
     foot_skin: tuple
 
 
+RAPTOR_BRACE = ((.38, 1.115), (.58, 1.075), (.80, 1.006), (1.02, .917), (1.34, .779), (1.63, .660),
+                (1.80, .612), (2.05, .580), (2.36, .560), (2.80, .535), (3.25, .515))
+
 FITS = {
     "ifrit": Fit(
         centre=(0, 1.27, -.80),
@@ -53,6 +56,14 @@ FITS = {
         foot_x=3.93,
         foot_skin=((-1.70, .036), (-1.60, .043), (-1.50, .050), (-1.40, .057), (-1.30, .061), (-1.10, .069), (-.90, .075), (-.70, .079),
                    (-.50, .080), (-.30, .077), (-.15, .076))),
+    "raptor": Fit(
+        centre=(0, 1.57, -2.52),
+        posts=(Post(-4.42, -1.62, ((-4.42, .770, .828), (-4.02, .797, .847), (-3.62, .824, .864), (-3.22, .850, .885),
+                                    (-2.82, .876, .907), (-2.42, .902, .926), (-2.02, .925, .936), (-1.62, .946, .950))),),
+        struts=(Strut(-2.08, -2.24, RAPTOR_BRACE), Strut(-3.32, -3.06, RAPTOR_BRACE)),
+        foot_x=3.55,
+        foot_skin=((-3.42, .397), (-3.23, .397), (-3.03, .397), (-2.84, .398), (-2.65, .398), (-2.45, .399),
+                   (-2.26, .397), (-2.06, .396), (-1.87, .389))),
 }
 
 # The cradle, in metres from the missile's centre.
@@ -691,3 +702,7 @@ def build(collection, scale=None, fit="ifrit"):
         obj.parent = root
         collection.objects.link(obj)
     return root, triangles(parts)
+
+
+def build_raptor(collection):
+    return build(collection, fit="raptor")

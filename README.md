@@ -2,7 +2,7 @@
 
 Star Front adds an orbital race to Nuclear Option's Cold Front mission. Both sides launch satellites from pads on Inverno Highlands: an Eyeball MkIII - Heimdall radar satellite that spots enemy aircraft and ships on the map, and late in the war a Gungnir strike satellite that can knock out an airbase. You can blow up the enemy rocket on its pad, shoot it down as it climbs, or intercept the satellite in orbit.
 
-Version 0.1.4 is an early build and needs testing by real players.
+Version 0.1.5 is an early build and needs testing by real players.
 
 [Install](docs/INSTALL.md) | [How to play](docs/HOW-TO-PLAY.md) | [Known issues and bug reports](docs/KNOWN-ISSUES.md) | [Credits](docs/CREDITS.md)
 
@@ -22,7 +22,7 @@ A rocket stands on its pad for seven minutes, then climbs for five minutes acros
 - **Climbing:** a Scimitar can hit it right after liftoff. Until the last minute before orbit, it takes the new AAM-44 Bifrost, a lofting air-to-air missile that reaches a climbing rocket from up to 50 km away. After that, only the ASM-9A Mjolnir can hit it.
 - **In orbit:** only the ASM-9A Mjolnir antisatellite missile can hurt a satellite.
 
-Each jet carries one Mjolnir, with a 200 km range. On the Ifrit it rides on the back in place of the inner pylons, and won't launch above 5 g. On the Revoker it hangs under the belly in place of the wing pylons. To fire it, you have to climb above 60,000 ft (past where the engines go out) with your nose at least 20 degrees above the horizon and the target within 15 degrees of the nose, since its seeker has to see the target before launch.
+Each jet carries one Mjolnir, with a 200 km range. On the Ifrit it rides on the back in place of the inner pylons, and won't launch above 5 g. On the Revoker it hangs under the belly in place of the wing pylons. Two modded jets can carry it too: Aryx's [FS-41 Eclipse and F-22E Strike Raptor](docs/HOW-TO-PLAY.md#modded-jets). To fire it, you have to climb above 60,000 ft (past where the Ifrit's and Revoker's engines go out) with your nose at least 20 degrees above the horizon and the target within 15 degrees of the nose, since its seeker has to see the target before launch.
 
 You can't lock a satellite until your side has found it. Any radar picks one up at twice its usual range, and a Medusa also hears Heimdall's own radar from 150 km away. Every aircraft Heimdall finds gets a red ping on its radar warning receiver. Heimdall crosses the map in about four and a half to six minutes, leaves it for five, and comes back on another line. While it's away, a Mjolnir from the edge of the map can still reach it.
 

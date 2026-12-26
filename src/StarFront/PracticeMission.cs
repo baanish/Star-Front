@@ -30,7 +30,7 @@ internal sealed class PracticeMission
         RevokerBifrost = { "gun_20mm_internal", "AAM4_double_internal_compact", Bifrost, "AAM2_single" },
         RevokerEscort = { "gun_20mm_internal", "AAM4_double_internal_compact", Scimitars, "AAM2_single" };
 
-    const string Escort = "\n\nJoin Primeva to launch it: you start beside the pad in an FS-12 Revoker with Scimitars. ";
+    const string Escort = "\n\nJoin Primeva to launch it: you start about 14 km from the pad in an FS-12 Revoker with Scimitars. ";
     const string West = "\n\nJoin Boscali to stop it: you start 78 km north of the pad, outside the reach of its air defences, in ";
     const string NearLahar = "\n\nJoin Boscali to stop it: you start 60 km west of Lahar, in ";
 
@@ -70,6 +70,18 @@ internal sealed class PracticeMission
 
     /// <summary>The practice launch being played, or null in every other mission.</summary>
     internal static PracticeMission? Current => Launches.FirstOrDefault(launch => launch.name == MissionManager.CurrentMission?.Name);
+
+    [HarmonyPatch(typeof(MissionManager), nameof(MissionManager.StartMission))]
+    static class Restart
+    {
+        static void Prefix()
+        {
+            if (Current is { } practice)
+            {
+                practice.given = 0;
+            }
+        }
+    }
 
     /// <summary>Every practice mission by name, each made from the whole Star Front mission.</summary>
     internal static IEnumerable<(string Name, JObject Mission)> All(JObject starFront)

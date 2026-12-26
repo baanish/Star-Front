@@ -114,7 +114,10 @@ public sealed class OrbitalAscent : MissileSeeker
     {
         Vector3 velocity = step / Time.fixedDeltaTime;
         missile.rb.linearVelocity = velocity;
-        missile.rb.MoveRotation(Quaternion.LookRotation(velocity, missile.transform.up));
+        if (velocity != Vector3.zero)
+        {
+            missile.rb.MoveRotation(Quaternion.LookRotation(velocity, missile.transform.up));
+        }
     }
 
     /// <summary>A launch is seen by everyone, so every other side keeps a live track of it.</summary>

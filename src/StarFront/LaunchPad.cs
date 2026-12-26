@@ -31,6 +31,7 @@ public sealed class LaunchPad : NetworkBehaviour
     float nextSweep;
 
     internal LaunchState State => state;
+    internal float SceneTimeOffset { get; private set; }
 
     /// <summary>How far this peer sees the climbing rocket from its pad in metres, for the in-game checks: along the ground, then up. Zero without one.</summary>
     internal (float Ground, float Up) RocketOffset
@@ -299,12 +300,25 @@ public sealed class LaunchPad : NetworkBehaviour
     public override bool SerializeSyncVars(NetworkWriter writer, bool initialState)
     {
         state.Write(writer);
+        if (initialState)
+        {
+            writer.WriteSingleConverter(Time.timeSinceLevelLoad);
+        }
         return true;
     }
 
     public override void DeserializeSyncVars(NetworkReader reader, bool initialState)
     {
+        bool hadRadar = state.ReconUp;
         state = LaunchState.Read(reader);
+        if (initialState)
+        {
+            SceneTimeOffset = Time.timeSinceLevelLoad - reader.ReadSingleConverter();
+        }
+        else if (hadRadar && !state.ReconUp && state.LastEvent != LaunchEvent.SatelliteLost)
+        {
+            LaunchAnnouncer.Announce(this, LaunchEvent.SatelliteLost);
+        }
         Changed(announce: !initialState);
     }
 
@@ -319,7 +333,7 @@ public sealed class LaunchPad : NetworkBehaviour
         if (announce && state.EventCount != announced)
         {
             StarFrontPlugin.Log.LogInfo($"{SideName}: {state.LastEvent}, {state.Payload}, mission time {Now:F0} s");
-            LaunchAnnouncer.Announce(this);
+            LaunchAnnouncer.Announce(this, state.LastEvent);
         }
 
         if (state.ReconUp && !GameManager.IsHeadless)

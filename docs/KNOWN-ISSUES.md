@@ -1,13 +1,13 @@
 # Known issues and bug reports
 
-Star Front 0.1.4 is an early version. Most testing so far was automated and few people have played it, so expect bugs and rough balance.
+Star Front 0.1.5 is an early version. Most testing so far was automated and few people have played it, so expect bugs and rough balance.
 
 ## Things you may run into
 
 - **Satellites or missiles show up as plain blocks.** The mission started before Blueprinter finished unpacking the models. Wait two minutes at the main menu and start the mission again.
 - **A new version still plays by the old rules.** The game is reading your old settings file. [Update](INSTALL.md#update) shows which file to delete.
 - **You can't find a friend's lobby, or the game says "Incorrect version".** Your version of the game, Blueprinter, or Star Front doesn't match the host's.
-- **The Mjolnir won't launch and the sight says HOLD.** You need to be high enough, with your nose up and pointing close to the target (and at 5 g or less in the Ifrit). See [the launch rule](HOW-TO-PLAY.md#asm-9a-mjolnir).
+- **The Mjolnir won't launch and the sight says HOLD.** You need to be high enough, with your nose up and pointing close to the target (and at 5 g or less in the Ifrit or the F-22E). See [the launch rule](HOW-TO-PLAY.md#asm-9a-mjolnir).
 - **You can't target the rocket on its pad.** Intended: someone on your side has to fly within 3 km of it first.
 - **You can't target a satellite.** Intended: your side has to [find it](HOW-TO-PLAY.md#find-a-satellite) first.
 
@@ -19,7 +19,7 @@ Star Front 0.1.4 is an early version. Most testing so far was automated and few 
 - Three things in the guide that come straight from the code: a Medusa hearing Heimdall from 150 km, a Medusa not hearing Gungnir, and the size of the circle Gungnir flies.
 - A strike unlocking by itself in a full match (losing half the launchers does unlock it in a small test mission).
 - Frame rate on slower PCs in a long match.
-- Star Front alongside other mods.
+- Star Front alongside other mods, apart from Aryx's FS-41 Eclipse 1.2.5 and F-22E Strike Raptor 1.0.6.
 - Linux and Steam Deck.
 - Blueprinter versions other than 2.2.2, and game versions other than 0.35.4.
 

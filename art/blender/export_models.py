@@ -50,6 +50,7 @@ MODELS = {
     "SF_AsatMissile": ("asat_missile", "build", NOSE_FORWARD, 4096, (0, 0, -3.25), SUNLIT_ON_TOP),
     "SF_AsatCarrier_Multirole1": ("asat_carrier", "build", NOSE_FORWARD, 2048, None, BESIDE_A_JET),
     "SF_AsatCarrier_Fighter1": ("asat_belly_carrier", "build", NOSE_FORWARD, 2048, None, BESIDE_A_JET),
+    "SF_AsatCarrier_Aryx_KingRaptor": ("asat_carrier", "build_raptor", NOSE_FORWARD, 2048, None, BESIDE_A_JET),
     "SF_LoftMissile": ("lofting_missile", "build", NOSE_FORWARD, 4096, (0, 0, -2.2), SUNLIT),
 }
 
@@ -243,7 +244,8 @@ def export(name, out):
     if len(swatches) > PER_ROW ** 2:
         raise ValueError(f"{name} has {len(swatches)} plain looks, the palette holds {PER_ROW ** 2}")
     records = {}
-    labels = [f"{name}_plain" if look.plain else f"{name}_{look.name}" for look in looks]
+    finish = "SF_AsatCarrier_Multirole1" if name == "SF_AsatCarrier_Aryx_KingRaptor" else name
+    labels = [f"{finish}_plain" if look.plain else f"{finish}_{look.name}" for look in looks]
     for label, look in zip(labels, looks):
         if label not in records:
             records[label] = {"name": label, **(write_palette(out / label, swatches) if look.plain

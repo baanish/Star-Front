@@ -1,4 +1,6 @@
 using System.Linq;
+using System.Reflection;
+using BepInEx.Bootstrap;
 using HarmonyLib;
 using UnityEngine;
 
@@ -36,17 +38,55 @@ internal static class RaceWeapons
             Object.DestroyImmediate(held.transform.parent.GetComponent<MeshRenderer>());
             held.railLength = 2;
             held.transform.position = asat.prefab.transform.position;
-            CentreCarrier.Register(game.aircraft, asat);
-            foreach (AircraftDefinition aircraft in game.aircraft)
+            foreach (AircraftDefinition jet in game.aircraft)
             {
-                HardpointSet? heavy = aircraft.unitPrefab.GetComponent<Aircraft>().weaponManager.hardpointSets
-                    .FirstOrDefault(set => set.weaponOptions.Any(option => option != null && option.jsonKey == HeavyPylonMount));
-                heavy?.weaponOptions.Add(loft);
+                RegisterMounts(jet);
             }
         }
 
         RaceUnits.AddMissing(game.missiles, loftMissile, asatMissile);
         RaceUnits.AddMissing(game.weaponMounts, loft, asat);
+    }
+
+    static void RegisterMounts(AircraftDefinition jet)
+    {
+        CentreCarrier.Register(jet, asat);
+        var sets = jet.unitPrefab.GetComponent<Aircraft>().weaponManager.hardpointSets;
+        HardpointSet? heavy = jet.unitPrefab.name == CentreCarrier.Eclipse
+            ? sets.FirstOrDefault(set => set.name == "Wing Glove Pylons")
+            : sets.FirstOrDefault(set => set.weaponOptions.Any(option => option != null && option.jsonKey == HeavyPylonMount));
+        if (heavy != null)
+        {
+            RaceUnits.AddMissing(heavy.weaponOptions, loft);
+        }
+    }
+
+    /// <summary>Blueprinter adds aircraft after the game's encyclopedia has loaded.</summary>
+    [HarmonyPatch]
+    static class BlueprinterMounts
+    {
+        static readonly MethodInfo? ApplyAllOps = Chainloader.PluginInfos["com.nikkorap.blueprinter"].Instance.GetType().Assembly
+            .GetType("Blueprinter.PatchRunner")?.GetMethod("ApplyAllOps", new[] { typeof(Encyclopedia) });
+
+        static bool Prepare()
+        {
+            if (ApplyAllOps != null) return true;
+            StarFrontPlugin.Log.LogWarning("Blueprinter's aircraft registration method was not found. Star Front weapons are available on stock aircraft only.");
+            return false;
+        }
+
+        static MethodBase TargetMethod() => ApplyAllOps!;
+
+        static void Postfix(Encyclopedia __0)
+        {
+            foreach (AircraftDefinition jet in __0.aircraft)
+            {
+                if (jet.unitPrefab.name is CentreCarrier.Eclipse or CentreCarrier.StrikeRaptor)
+                {
+                    RegisterMounts(jet);
+                }
+            }
+        }
     }
 
     /// <summary>Climbs high on a long burn to reach very far, and turns too slowly for anything that can dodge.</summary>

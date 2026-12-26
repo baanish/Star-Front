@@ -56,18 +56,29 @@ All of these launch rules have to be met at the same time:
 - You have a satellite or a climbing rocket selected.
 - You are above 60,000 ft.
 - Your nose is at least 20 degrees above the horizon.
-- In the Ifrit, you are pulling 5 g or less.
+- In the Ifrit or the F-22E, you are pulling 5 g or less.
 - The target (satellite or rocket) is within 15 degrees of the missile's nose, which points the same way as yours.
 
 That last rule is because the seeker works on its own from the moment it leaves the jet, so it has to see the target before launch.
 
 Until every rule is met, the sight says HOLD instead of SHOOT. If you fire anyway, the missile stays on the jet and a message tells you what to fix, for example: `ASM-9A held: point at the target, within 15 degrees, raise the nose above 20 degrees`. With no target or the wrong kind, it says `select a satellite or a climbing rocket`.
 
-Your engines cut out around that height, so neither jet can stay up there. In test flights, the launch rules held for about 19 seconds in the Ifrit and 9 seconds in the Revoker.
+The Ifrit's and Revoker's engines cut out around that height, so neither can stay up there. In test flights, the launch rules held for about 19 seconds in the Ifrit and 9 seconds in the Revoker.
 
 Build speed down low before pulling up, and start climbing while the satellite is still well ahead of you (from underneath, you won't be able to get your nose onto it). Lock it on the way up, launch near the top, and fall back down. Your engines start again on their own as you descend.
 
 The Mjolnir reaches 200 km and needs no help from your jet after launch.
+
+### Modded jets
+
+Two of Aryx's jets can carry one Mjolnir and two Bifrosts at the same time. Star Front adds the weapons to them if you have the jets installed, and doesn't need them otherwise.
+
+| Jet | Tested with | Where it carries the Mjolnir | What it gives up | Bifrosts |
+| --- | --- | --- | --- | --- |
+| [FS-41 Eclipse](https://github.com/Aryx3D/Aryx-s-FS-41-Eclipse) | 1.2.5 | Under its belly | The main weapon bays | On the wing glove pylons |
+| [F-22E Strike Raptor](https://github.com/Aryx3D/Aryx_F22E_StrikeRaptor) | 1.0.6 | On its back | The outer wing pylons | On the inner wing pylons |
+
+Land the Eclipse gently with a Mjolnir on: a landing hard enough to bottom out the gear can scrape the missile on the runway.
 
 ## Find a satellite
 

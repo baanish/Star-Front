@@ -1,5 +1,6 @@
 using HarmonyLib;
 using NuclearOption.Networking;
+using UnityEngine;
 
 namespace StarFront;
 
@@ -7,29 +8,25 @@ namespace StarFront;
 [HarmonyPatch(typeof(FactionHQ), nameof(FactionHQ.ReportKillAction))]
 static class LaunchRewards
 {
-    static void Prefix(Player player, Unit target, float factor, out (float Allocation, float Score) __state)
+    static bool Prefix(FactionHQ __instance, Player player, Unit target, float factor)
     {
         UnitDefinition unit = target.definition;
-        if (unit == RaceUnits.PadRocket)
+        bool onPad = unit == RaceUnits.PadRocket;
+        if (!onPad && unit != RaceUnits.Rocket && unit != RaceUnits.EyeballMk3 && unit != RaceUnits.StrikeSatellite)
         {
-            __state = (player.Allocation + 50 * factor, player.PlayerScore + 25 * factor);
+            return true;
         }
-        else if (unit == RaceUnits.Rocket || unit == RaceUnits.EyeballMk3 || unit == RaceUnits.StrikeSatellite)
-        {
-            __state = (player.Allocation + 100 * factor, player.PlayerScore + 55 * factor);
-        }
-        else
-        {
-            __state = default;
-        }
-    }
 
-    static void Postfix(Player player, (float Allocation, float Score) __state)
-    {
-        if (__state != default)
+        float score = (onPad ? 25 : 55) * factor;
+        player.AddAllocation((onPad ? 50 : 100) * factor);
+        player.AddScore(score);
+        Aircraft aircraft = player.Aircraft;
+        if (aircraft != null && !aircraft.disabled)
         {
-            player.AddAllocation(__state.Allocation - player.Allocation);
-            player.AddScore(__state.Score - player.PlayerScore);
+            float value = Mathf.Sqrt(unit.value);
+            aircraft.NetworksortieScore = aircraft.sortieScore + Mathf.Max(__instance.killReward * factor * value, factor * value);
         }
+        NetworkSceneSingleton<MessageManager>.i.TargetCreditMessage(player.Owner, target.persistentID, score, FactionHQ.RewardType.Kill);
+        return false;
     }
 }

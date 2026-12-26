@@ -321,6 +321,48 @@
    "children": []
   },
   {
+   "name": "SF_AsatCarrier_Aryx_KingRaptor",
+   "triangles": 9616,
+   "min": [
+    -3.662,
+    -1.187,
+    -2.145
+   ],
+   "max": [
+    3.662,
+    -0.177,
+    1.74
+   ],
+   "materials": [
+    {
+     "name": "SF_AsatCarrier_Multirole1_plain",
+     "wrap": "Clamp",
+     "normal": false
+    },
+    {
+     "name": "SF_AsatCarrier_Multirole1_carrier_fairing",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatCarrier_Multirole1_carrier_cream",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatCarrier_Multirole1_carrier_forging",
+     "wrap": "Repeat",
+     "normal": true
+    },
+    {
+     "name": "SF_AsatCarrier_Multirole1_carrier_strut",
+     "wrap": "Repeat",
+     "normal": true
+    }
+   ],
+   "children": []
+  },
+  {
    "name": "SF_LoftMissile",
    "triangles": 13697,
    "min": [

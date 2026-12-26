@@ -7,25 +7,25 @@ internal static class LaunchAnnouncer
 {
     public const string Radar = "Heimdall radar satellite", Strike = "Gungnir strike satellite";
 
-    public static void Announce(LaunchPad pad)
+    public static void Announce(LaunchPad pad, LaunchEvent raised)
     {
-        if (GameManager.IsHeadless || Line(pad) is not { } line)
+        if (GameManager.IsHeadless || Line(pad, raised) is not { } line)
         {
             return;
         }
 
         SoundManager.PlayInterfaceOneShot(GameAssets.i.radioStatic);
         SceneSingleton<GameplayUI>.i.GameMessage(line);
-        if (pad.State.LastEvent == LaunchEvent.LiftedOff)
+        if (raised == LaunchEvent.LiftedOff)
         {
             RaceHud.ShowBanner("ORBITAL ROCKET LAUNCH", $"{pad.SideName} rocket climbing with a {Satellite(pad.State)}");
         }
     }
 
-    static string? Line(LaunchPad pad)
+    static string? Line(LaunchPad pad, LaunchEvent raised)
     {
         LaunchState state = pad.State;
-        return state.LastEvent switch
+        return raised switch
         {
             LaunchEvent.RolledOut => $"{pad.SideName} orbital rocket is on the pad. Launch in {Clock(state.StageEnds)}.",
             LaunchEvent.LostOnPad => $"{pad.SideName} orbital rocket destroyed on the pad.",

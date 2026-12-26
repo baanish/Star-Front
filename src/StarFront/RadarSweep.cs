@@ -1,4 +1,5 @@
 using System.Linq;
+using HarmonyLib;
 using UnityEngine;
 
 namespace StarFront;
@@ -9,6 +10,19 @@ namespace StarFront;
 internal static class RadarSweep
 {
     internal const float Seconds = 15f;
+
+    [HarmonyPatch(typeof(FactionHQ), nameof(FactionHQ.SetTrackingState))]
+    static class JoinedTracks
+    {
+        static void Prefix(PersistentID id, ref float lastSpottedTime)
+        {
+            if (LaunchPad.All.Count > 0 && UnitRegistry.TryGetUnit(id, out Unit unit)
+                && (unit is Aircraft or Ship || AsatSeeker.Hits(unit)))
+            {
+                lastSpottedTime += LaunchPad.All[0].SceneTimeOffset;
+            }
+        }
+    }
 
     static bool Enemy(Unit unit, FactionHQ side) => unit != null && unit is Aircraft or Ship && !unit.disabled
         && unit.NetworkHQ != null && unit.NetworkHQ != side;

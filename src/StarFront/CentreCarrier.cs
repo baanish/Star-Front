@@ -10,11 +10,13 @@ using UnityEngine;
 namespace StarFront;
 
 /// <summary>
-/// Carries the antisatellite missile on a jet's centreline. It is an option of one pair of wing pylons, so it takes both of
-/// them, and what they carry rules it out. The game would put one on each pylon: this puts a single one on the jet itself.
+/// Carries one antisatellite missile on a jet's centreline, even when the selected station is a pair of wing pylons.
 /// </summary>
 static class CentreCarrier
 {
+    internal const string Eclipse = "Aryx_Interceptor1";
+    internal const string StrikeRaptor = "Aryx_KingRaptor";
+
     /// <summary>
     /// Where each jet takes it, by prefab: the pylons' name, the missile's middle from the jet's origin in metres, which way
     /// it is pushed clear and at how many metres a second, the most g it gets clear of the jet at, and the carrier's weight
@@ -24,6 +26,8 @@ static class CentreCarrier
     {
         ["Multirole1"] = ("Inner Wing Pylons", new Vector3(0, 1.27f, -0.8f), MountedMissile.RailDirection.Up, 8, 5, 250),
         ["Fighter1"] = ("Wing Pylons", new Vector3(0, -1.5f, 1.85f), MountedMissile.RailDirection.Down, 4, float.PositiveInfinity, 120),
+        [Eclipse] = ("Centreline Pylon", new Vector3(0, -1.234f, 0.15f), MountedMissile.RailDirection.Down, 4, float.PositiveInfinity, 120),
+        [StrikeRaptor] = ("Outer Wing Pylons", new Vector3(0, 1.57f, -2.52f), MountedMissile.RailDirection.Up, 8, 5, 250),
     };
 
     /// <summary>
@@ -37,6 +41,7 @@ static class CentreCarrier
 
     /// <summary>The carrier on each jet that has one, for as long as the jet lasts.</summary>
     static readonly ConditionalWeakTable<HardpointSet, Carrier> Carriers = new();
+    static readonly Dictionary<GameObject, float> LaunchLimits = new();
 
     sealed class Carrier
     {
@@ -46,15 +51,14 @@ static class CentreCarrier
 
     static WeaponMount mount = null!;
 
-    internal static void Register(IEnumerable<AircraftDefinition> jets, WeaponMount carried)
+    internal static void Register(AircraftDefinition jet, WeaponMount carried)
     {
         mount = carried;
-        foreach (AircraftDefinition jet in jets)
+        if (Places.TryGetValue(jet.unitPrefab.name, out var place) &&
+            jet.unitPrefab.GetComponent<Aircraft>().weaponManager.hardpointSets.FirstOrDefault(set => set.name == place.Pylons) is { } station)
         {
-            if (Places.TryGetValue(jet.unitPrefab.name, out var place))
-            {
-                jet.unitPrefab.GetComponent<Aircraft>().weaponManager.hardpointSets.First(set => set.name == place.Pylons).weaponOptions.Add(carried);
-            }
+            LaunchLimits[jet.unitPrefab] = place.MostG;
+            RaceUnits.AddMissing(station.weaponOptions, carried);
         }
     }
 
@@ -94,7 +98,9 @@ static class CentreCarrier
                 var frame = new GameObject("Carrier");
                 frame.SetActive(false);
                 frame.transform.SetParent(carried.transform, false);
-                RaceUnits.Model(frame, "SF_AsatCarrier_" + aircraft.definition.unitPrefab.name, Quaternion.identity);
+                string jet = aircraft.definition.unitPrefab.name;
+                RaceUnits.Model(frame, "SF_AsatCarrier_" + (jet == Eclipse ? "Fighter1" : jet),
+                    jet == Eclipse ? Quaternion.Euler(0.8f, 0, 0) : Quaternion.identity);
                 frame.SetActive(true);
             }
 
@@ -123,52 +129,84 @@ static class CentreCarrier
     [HarmonyPatch(typeof(WeaponManager), nameof(WeaponManager.Fire))]
     static class HoldFire
     {
+        [Flags]
+        enum Need { None = 0, Target = 1, Point = 2, Climb = 4, Raise = 8, Ease = 16 }
+
+        static Need reported;
+        static int lastFrame;
+        static float expires;
+
         static bool Prefix(WeaponManager __instance)
         {
-            if (MayLaunch(__instance))
+            Need need = Needed(__instance);
+            if (need == Need.None)
             {
                 return true;
             }
 
             if (GameManager.GetLocalAircraft(out Aircraft flown) && flown == __instance.aircraft)
             {
-                SceneSingleton<AircraftActionsReport>.i.ReportText($"{mount.info.shortName} held: {string.Join(", ", Needed(__instance.aircraft))}", 3);
+                if (reported != need || Time.frameCount > lastFrame + 1 || Time.time >= expires)
+                {
+                    reported = need;
+                    expires = Time.time + 3;
+                    SceneSingleton<AircraftActionsReport>.i.ReportText($"{mount.info.shortName} held: {string.Join(", ", Reasons(need, flown))}", 3);
+                }
+                lastFrame = Time.frameCount;
             }
 
             return false;
         }
 
         /// <summary>Whether the weapon a jet has selected may launch now. The sights ask this every time they draw.</summary>
-        internal static bool MayLaunch(WeaponManager weapons) => weapons.currentWeaponStation?.WeaponInfo != mount.info || !Needed(weapons.aircraft).Any();
+        internal static bool MayLaunch(WeaponManager weapons) => Needed(weapons) == Need.None;
 
         /// <summary>What a jet still has to do before its antisatellite missile will launch.</summary>
-        static IEnumerable<string> Needed(Aircraft aircraft)
+        static Need Needed(WeaponManager weapons)
         {
+            if (weapons.currentWeaponStation?.WeaponInfo != mount.info || weapons.currentWeaponStation.Ammo == 0)
+            {
+                return Need.None;
+            }
+
+            Aircraft aircraft = weapons.aircraft;
+            Need need = Need.None;
             // The game launches it at the first of the selected targets.
-            Unit? target = aircraft.weaponManager.GetTargetList().FirstOrDefault();
+            List<Unit> targets = weapons.GetTargetList();
+            Unit? target = targets.Count == 0 ? null : targets[0];
             if (!AsatSeeker.Hits(target))
             {
-                yield return "select a satellite or a climbing rocket";
+                need |= Need.Target;
             }
             else if (Vector3.Angle(target!.transform.position - aircraft.transform.position, aircraft.transform.forward) > MostOffTarget)
             {
-                yield return $"point at the target, within {MostOffTarget:F0} degrees";
+                need |= Need.Point;
             }
 
             if (aircraft.GlobalPosition().y < LeastHeight)
             {
-                yield return $"climb above {UnitConverter.AltitudeReading(LeastHeight)}";
+                need |= Need.Climb;
             }
 
             if (Mathf.Asin(aircraft.transform.forward.y) * Mathf.Rad2Deg < LeastNose)
             {
-                yield return $"raise the nose above {LeastNose:F0} degrees";
+                need |= Need.Raise;
             }
 
-            if (Places.TryGetValue(aircraft.definition.unitPrefab.name, out var place) && Vector3.Dot(aircraft.pilots[0].GetAccel() + Vector3.up, aircraft.transform.up) > place.MostG)
+            if (LaunchLimits.TryGetValue(aircraft.definition.unitPrefab, out float limit) && Vector3.Dot(aircraft.pilots[0].GetAccel() + Vector3.up, aircraft.transform.up) > limit)
             {
-                yield return $"ease below {place.MostG:F0} g";
+                need |= Need.Ease;
             }
+            return need;
+        }
+
+        static IEnumerable<string> Reasons(Need need, Aircraft aircraft)
+        {
+            if ((need & Need.Target) != 0) yield return "select a satellite or a climbing rocket";
+            if ((need & Need.Point) != 0) yield return $"point at the target, within {MostOffTarget:F0} degrees";
+            if ((need & Need.Climb) != 0) yield return $"climb above {UnitConverter.AltitudeReading(LeastHeight)}";
+            if ((need & Need.Raise) != 0) yield return $"raise the nose above {LeastNose:F0} degrees";
+            if ((need & Need.Ease) != 0) yield return $"ease below {LaunchLimits[aircraft.definition.unitPrefab]:F0} g";
         }
     }
 

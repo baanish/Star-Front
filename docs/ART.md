@@ -10,7 +10,7 @@ Prefabs are visual only: meshes, materials, LODs, particle systems, and lights. 
 | `SF_StrikeSatellite` | Gungnir, the strike satellite, with eight rods | 9 long, 1.9 across the rods, 8 across the solar wings | Middle of its length, wings along X, rods leave along -Y |
 | `SF_Impactor` | One Gungnir Rod | 8 long, 0.38 thick, 0.58 across the fins | Middle of its length, nose along +Z |
 | `SF_AsatMissile` | ASM-9A Mjolnir, the antisatellite missile | 6.5 long, body 0.64, 1.19 across the fins | Middle of its length, nose along +Z |
-| `SF_AsatCarrier_Multirole1`, `SF_AsatCarrier_Fighter1` | The carrier that holds the Mjolnir on the Ifrit's back and under the Revoker's belly, and stays there after launch | To fit the jet | Middle of the missile it holds, nose along +Z |
+| `SF_AsatCarrier_Multirole1`, `SF_AsatCarrier_Aryx_KingRaptor`, `SF_AsatCarrier_Fighter1` | Dorsal carriers for the Ifrit and Strike Raptor, and a belly carrier shared by the Revoker and Eclipse. They stay on the jet after launch. | To fit the jet | Middle of the missile it holds, nose along +Z |
 | `SF_LoftMissile` | AAM-44 Bifrost, the lofting long range air-to-air missile | 4.40 long, body 0.36, 0.80 across the fins | Middle of its length, nose along +Z |
 
 The orbital rocket and its launch complex aren't here because the plugin takes them from the installed game at runtime.
