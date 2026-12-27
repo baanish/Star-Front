@@ -25,20 +25,20 @@ Everyone gets a message when a rocket reaches its pad, lifts off, reaches orbit,
 | Stage | How long | What stops it |
 | --- | --- | --- |
 | On the pad | 7 minutes | Any weapon that can destroy it. Someone on your side has to fly within 3 km of the rocket before you can target it. |
-| Climbing | 5 minutes | A Scimitar in the first 30 seconds, the new AAM-44 Bifrost until the last minute before orbit, and only the new ASM-9A Mjolnir after that. One hit is enough. |
-| In orbit | Heimdall: until it is destroyed. Gungnir: 5 minutes | Only the ASM-9A Mjolnir. |
+| Climbing | 5 minutes | A Scimitar in the first 30 seconds, the new AAM-44 Bifrost (allow at least a minute and a half before orbit), or the new ASM-9A Mjolnir. One hit is enough. |
+| In orbit | Heimdall: until it is destroyed. Gungnir: about 4 minutes 50 seconds before it drops its rods | Only the ASM-9A Mjolnir. |
 
-In tests, neither AI jets nor air defences fired at a climbing rocket, so stopping one is up to players. It pays well: $50M for a rocket on its pad, and $100M for a climbing rocket or a satellite, split if several players did the damage.
+Your side's AI tries to send one fighter after each enemy rocket, but it doesn't always get through, and it doesn't go after rockets on the pad or satellites. In tests, air defences never fired at a climbing rocket. Stopping one yourself pays well: $50M for a rocket on its pad, and $100M for a climbing rocket or a satellite, split if several players did the damage.
 
 Right after liftoff, the rocket climbs steeply and reaches 65,000 ft in about a minute. From there it crosses the whole map and reaches orbit over the other side's base at about 200,000 ft. Your side can see and target it the whole way up.
 
 **With a Scimitar:** fire right at liftoff. In test shots from 20 to 70 km away, 8 of 9 hit when fired at liftoff and 6 of 9 when fired 15 seconds later. After 30 seconds it dropped to 2 of 9 (both from 20 km), and none of the 18 fired at 40 seconds or later hit.
 
-**With a Bifrost or Mjolnir:** wait near your own base instead of flying into the enemy base's air defences. Fire the Bifrost from within 50 km of the rocket, at least a minute before it reaches orbit (watch the countdown). In tests it hit from ahead at 28, 38, and 49 km with the rocket up to about 157,000 ft high. Go by the range on your sight rather than the map: the rocket is high enough that its map distance looks much shorter than it really is.
+**With a Bifrost or Mjolnir:** wait near your own base instead of flying into the enemy base's air defences. Fire the Bifrost from within 50 km of the rocket, at least 90 seconds before it reaches orbit (watch the countdown). In tests it hit from ahead at 28, 38, and 49 km. From 49 km, a shot 80 seconds before orbit hit and one at 60 seconds was too late. Go by the range on your sight rather than the map: the rocket is high enough that its map distance looks much shorter than it really is.
 
 ### AAM-44 Bifrost
 
-The Bifrost is a very long-range air-to-air missile that climbs high and dives down onto its target. It fits the pylons that take the AShM-300. An Ifrit or a Revoker carries two in total, one under each wing, at $14M per missile.
+The Bifrost is a very long-range air-to-air missile that climbs high and dives down onto its target. After a short boost it gains speed slowly as the air thins, so it's easiest to shoot down in its first 25 seconds. An Ifrit, a Revoker, or a Vortex carries two in total, one under each wing, at $14M per missile.
 
 Because it turns slowly, save it for rockets and large, slow aircraft. It can't reach a satellite.
 
@@ -51,34 +51,41 @@ The Mjolnir is an antisatellite missile that only targets satellites and climbin
 | KR-67 Ifrit | On its back | The inner wing pylons |
 | FS-12 Revoker | Under its belly | The wing pylons |
 
-All of these launch rules have to be met at the same time:
+Select a climbing rocket or a satellite and fire when the sight says **OPTIMAL**. You can fire without it, but the motor burns for two seconds and the missile falls short.
 
-- You have a satellite or a climbing rocket selected.
-- You are above 60,000 ft.
-- Your nose is at least 20 degrees above the horizon.
-- In the Ifrit or the F-22E, you are pulling 5 g or less.
-- The target (satellite or rocket) is within 15 degrees of the missile's nose, which points the same way as yours.
+| | Climbing rocket | Satellite |
+| --- | --- | --- |
+| Your height | Any | At least 60,000 ft |
+| Your nose | Within 35 degrees of the rocket | At least 20 degrees above the horizon and within 15 degrees of the satellite |
+| Range | 5 to 60 km | 5 to 120 km |
 
-That last rule is because the seeker works on its own from the moment it leaves the jet, so it has to see the target before launch.
+Until then, the sight says what's missing: CLIMB, NOSE UP, POINT CLOSER, CLOSE IN, TOO CLOSE, or NO TRACK when your side has lost sight of the target. TOO LATE means the sight estimates there's too little time before the rocket reaches orbit or Gungnir drops its rods. NO LOCK means the target isn't a climbing rocket or a satellite.
 
-Until every rule is met, the sight says HOLD instead of SHOOT. If you fire anyway, the missile stays on the jet and a message tells you what to fix, for example: `ASM-9A held: point at the target, within 15 degrees, raise the nose above 20 degrees`. With no target or the wrong kind, it says `select a satellite or a climbing rocket`.
+For a satellite, build speed down low before pulling up, and start climbing while it's still well ahead of you (from underneath, you won't be able to get your nose onto it). The Ifrit's and Revoker's engines cut out before 60,000 ft, so you only get a few seconds up there. Fire near the top and fall back down; the engines start again on their own as you descend.
 
-The Ifrit's and Revoker's engines cut out around that height, so neither can stay up there. In test flights, the launch rules held for about 19 seconds in the Ifrit and 9 seconds in the Revoker.
-
-Build speed down low before pulling up, and start climbing while the satellite is still well ahead of you (from underneath, you won't be able to get your nose onto it). Lock it on the way up, launch near the top, and fall back down. Your engines start again on their own as you descend.
-
-The Mjolnir reaches 200 km and needs no help from your jet after launch.
+The Mjolnir needs no help from your jet after launch.
 
 ### Modded jets
 
-Two of Aryx's jets can carry one Mjolnir and two Bifrosts at the same time. Star Front adds the weapons to them if you have the jets installed, and doesn't need them otherwise.
+Three modded jets can carry one Mjolnir and two Bifrosts at the same time. Star Front adds the weapons to them if you have the jets installed, and doesn't need them otherwise.
 
 | Jet | Tested with | Where it carries the Mjolnir | What it gives up | Bifrosts |
 | --- | --- | --- | --- | --- |
 | [FS-41 Eclipse](https://github.com/Aryx3D/Aryx-s-FS-41-Eclipse) | 1.2.5 | Under its belly | The main weapon bays | On the wing glove pylons |
 | [F-22E Strike Raptor](https://github.com/Aryx3D/Aryx_F22E_StrikeRaptor) | 1.0.6 | On its back | The outer wing pylons | On the inner wing pylons |
+| [FS-3 Ternion](https://github.com/Primeva2082/ternion) | 1.1.1 | Under its belly | Both weapon bays | On the inner wing pylons |
 
-Land the Eclipse gently with a Mjolnir on: a landing hard enough to bottom out the gear can scrape the missile on the runway.
+Land the Eclipse gently with a Mjolnir on: a landing hard enough to bottom out the gear can scrape the missile on the runway. In the Ternion, keep the nose below about 12 degrees while the wheels are on the runway for the same reason.
+
+## Defend your launch
+
+When your rocket reaches its pad, the enemy AI tries to send one fighter with two Bifrosts to shoot it down during the climb. Nothing announces it, so look for it 60 km from your pad: almost due south of Lahar (bearing 172), or just west of north from Turowicz (350). The bearing is from the pad, not from your jet.
+
+The fighter waits there at about 4,000 ft above the ground, then closes to 46 km and fires about 45 to 55 seconds after liftoff. That gives you about 7 minutes 45 seconds from the moment the rocket reaches its pad, so take off right away. If you shoot it down before it fires, the enemy AI doesn't send another. If it has already fired, you can still try to shoot down the Bifrost before it climbs out of reach.
+
+Once your side spots the fighter, your AI tries to send one of its own after it. In tests with no players, about half of the rockets were shot down.
+
+Boscali sends a Vortex and Primeva an Ifrit, from stock if there's one to spare or bought if there isn't. If a side can't afford that, it tries a Revoker, and if it can't afford that either, nobody comes.
 
 ## Find a satellite
 
@@ -104,7 +111,7 @@ Heimdall starts over the enemy's base and leaves the map after about 40 seconds.
 
 Gungnir hits the enemy airbase nearest the enemy's launch pad that still has a building standing. At the start of the match, that means Primeva targets Lahar and Boscali targets Turowicz. The rods fall one after another on up to eight buildings, hangars first, and any warheads stored in those buildings are lost.
 
-Before striking, Gungnir flies a circle with a 12 km radius starting over the base it will hit. It releases its rods about ten seconds before impact, so destroy it before then.
+Before striking, Gungnir flies a circle with a 12 km radius starting over the other side's launch area. It starts releasing its rods about ten seconds before the first impact, so destroy it before then.
 
 ## Practise first
 
@@ -114,11 +121,13 @@ Practice 1 is free flight with every aircraft and nobody attacking. Practice 2 t
 | --- | --- |
 | 2 - Radar rocket rolls out | Hit the rocket on its pad, or shoot it down with Bifrost during its climb |
 | 3 - Radar rocket lifts off | Shoot down the rocket or the satellite with one Mjolnir |
-| 4 - Heimdall reaches orbit | Shoot down the satellite with one Mjolnir. Flying straight in puts you nearly underneath it, so fly away from Lahar at full throttle, turn back around 2:20 after the start, build speed in level flight, and climb from 3:50. Heimdall has left the map by the time you can fire, just before 5:00, but it's still in range. |
+| 4 - Heimdall reaches orbit | Shoot down the satellite with one Mjolnir. Fly level at full throttle on heading 135, turn left to 045 at 1:20, and climb towards Heimdall at 3:05. OPTIMAL comes up around 4:00, when Heimdall has already left the map. |
 | 5 - Strike rocket rolls out | Same as 2 |
 | 6 - Strike rocket lifts off | Shoot the rocket down with Bifrost |
-| 7 - Gungnir strikes | Shoot down the satellite with one Mjolnir before it drops its rods. Fly straight in and climb around 0:50 after the start; turning away first is too slow. |
+| 7 - Gungnir strikes | Shoot down the satellite with one Mjolnir before it drops its rods. Fly straight in at full throttle, start a steep climb at 0:30, and fire as soon as you see OPTIMAL. |
+
+In Practice 2 and 5, joining Primeva with nobody on Boscali brings an enemy AI fighter after your rocket, and no AI helps you [stop it](#defend-your-launch).
 
 ## Change the rules
 
-Close the game before editing `BepInEx/config/com.baanish.nuclearoption.starfront.cfg`. The launch times and conditions are listed there, with the line above each setting explaining what it does. In multiplayer, only the host's file counts.
+Close the game before editing `BepInEx/config/com.baanish.nuclearoption.starfront.cfg`. The launch times and conditions are listed there, with the line above each setting explaining what it does. Set `AIIntercepts` to `false` to stop the AI from sending fighters to attack and defend rockets. In multiplayer, only the host's file counts.

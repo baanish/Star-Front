@@ -3,8 +3,8 @@ using UnityEngine;
 namespace StarFront;
 
 /// <summary>
-/// Guides the antisatellite missile. The game's fins and motor fly it; above the air this turns it instead, straight onto
-/// where its target will be. It hits only this mod's satellites and climbing rockets. Only the server runs it.
+/// The server steers the antisatellite missile toward its one launch target. A short burn without
+/// a lock leaves it ballistic and unarmed, even if a climbing rocket crosses its path.
 /// </summary>
 public sealed class AsatSeeker : MissileSeeker
 {
@@ -12,8 +12,17 @@ public sealed class AsatSeeker : MissileSeeker
 
     Rigidbody? targetBody;
 
+    void Start()
+    {
+        if (missile.targetID.IsValid) return;
+        missile.motors[0].burnTime = 2;
+        missile.motors[0].thrust *= 0.25f;
+        missile.motors[1].fuelMass = 0;
+        missile.warhead.Armed = false;
+    }
+
     /// <summary>Whether it can bring this down: a satellite in orbit or a rocket on its way there.</summary>
-    internal static bool Hits(Unit? target) => target is Missile { disabled: false, seeker: SatelliteOrbit or OrbitalAscent };
+    internal static bool Hits(Unit? target) => target != null && target is Missile { disabled: false, seeker: SatelliteOrbit or OrbitalAscent };
 
     public override string GetSeekerType() => "IIR";
 
@@ -29,6 +38,12 @@ public sealed class AsatSeeker : MissileSeeker
 
     public override void Seek()
     {
+        if (!missile.targetID.IsValid)
+        {
+            if (missile.timeSinceSpawn > 12) missile.Detonate(missile.rb.linearVelocity, false, false);
+            return;
+        }
+
         if (missile.timeSinceSpawn < ArmSeconds)
         {
             return;
@@ -41,14 +56,14 @@ public sealed class AsatSeeker : MissileSeeker
         }
 
         bool spent = missile.timeSinceSpawn > LongestFlight || (missile.timeSinceSpawn > 5 && missile.speed < SlowestFlight);
-        if (targetUnit == null || targetUnit.disabled || spent)
+        if (!Hits(targetUnit) || targetBody == null || spent)
         {
             missile.Detonate(missile.rb.linearVelocity, false, false);
             return;
         }
 
         Vector3 away = targetUnit.GlobalPosition() - missile.GlobalPosition();
-        Vector3 velocity = missile.rb.linearVelocity, closing = velocity - targetBody!.linearVelocity;
+        Vector3 velocity = missile.rb.linearVelocity, closing = velocity - targetBody.linearVelocity;
         if (away.magnitude < closing.magnitude * Time.fixedDeltaTime + HitDistance)
         {
             missile.transform.position = missile.rb.position = targetUnit.transform.position;

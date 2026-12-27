@@ -31,7 +31,7 @@ Keep only one version of Blueprinter in that folder.
 
 ## 4. Install Star Front
 
-1. Download `StarFront-0.1.5.zip` from the [releases page](../../../releases).
+1. Download `StarFront-0.1.6.zip` from the [releases page](../../../releases).
 2. Open the zip and copy the `StarFront` folder into `BepInEx/plugins`.
 
 Check that these files are in the game folder:
@@ -41,6 +41,7 @@ BepInEx/plugins/Blueprinter_2.2.2.dll
 BepInEx/plugins/StarFront/StarFront.dll
 BepInEx/plugins/StarFront/starfront-art_0.1.0.nobp
 BepInEx/plugins/StarFront/LICENSE.txt
+BepInEx/plugins/StarFront/README.txt
 ```
 
 ## 5. Check that it loaded
@@ -58,9 +59,7 @@ For a full match, pick **Star Front**. The first rockets normally appear 25 minu
 
 ## Play with other people
 
-Everyone needs the same version of Star Front: 0.1.5 doesn't work with 0.1.4.
-
-Everyone needs the same version of Blueprinter too, because it changes the version number the game checks when you join a lobby. With a different version, the lobby may not show up or the game will say "Incorrect version".
+Everyone needs the same version of Star Front and Blueprinter. Blueprinter changes the version number the game checks when you join a lobby. With a different version, the lobby may not show up or the game will say "Incorrect version".
 
 The host's settings file controls the match; other players' files are ignored. You can join a match already underway, even while a rocket is climbing.
 

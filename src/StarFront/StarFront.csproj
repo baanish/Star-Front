@@ -3,7 +3,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <AssemblyName>StarFront</AssemblyName>
     <RootNamespace>StarFront</RootNamespace>
-    <Version>0.1.5</Version>
+    <Version>0.1.6</Version>
     <Description>An orbital race for Nuclear Option's Cold Front mission.</Description>
     <Authors>baanish</Authors>
     <LangVersion>latest</LangVersion>

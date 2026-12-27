@@ -18,6 +18,7 @@ internal static class RaceWeapons
     const float AsatLength = 6.5f, AsatWidth = 0.64f, AsatMass = 2000;
 
     static WeaponMount loft = null!, asat = null!;
+    internal static WeaponMount Bifrost => loft;
     static MissileDefinition loftMissile = null!, asatMissile = null!;
 
     public static void Register(Encyclopedia game)
@@ -81,7 +82,7 @@ internal static class RaceWeapons
         {
             foreach (AircraftDefinition jet in __0.aircraft)
             {
-                if (jet.unitPrefab.name is CentreCarrier.Eclipse or CentreCarrier.StrikeRaptor)
+                if (jet.unitPrefab.name is CentreCarrier.Eclipse or CentreCarrier.StrikeRaptor or CentreCarrier.Ternion)
                 {
                     RegisterMounts(jet);
                 }
@@ -93,7 +94,7 @@ internal static class RaceWeapons
     static MissileDefinition LoftMissile(MissileDefinition stock)
     {
         MissileDefinition unit = Weapon(stock, "SF_LoftMissile", "AAM-44 Bifrost", "AAM-44", 4.40f, 0.36f, 600, 14,
-            "Ultra long range lofting air-to-air missile. It climbs above the weather on a long burn and comes down on its target. Heavy, costly and slow to turn: made for orbital rockets and large, slow aircraft. Above 65,000 ft small thrusters help it steer. It can't reach a satellite.");
+            "Long-range missile for climbing rockets and large, slow aircraft. After a short boost it gains speed as the air thins. It turns slowly. Above 65,000 ft small thrusters help it steer. Fire from ahead of the rocket, within 50 km and with at least 90 seconds to orbit. It can't reach a satellite.");
         Missile missile = unit.unitPrefab.GetComponent<Missile>();
         missile.mass = 600;
         missile.blastYield = 80;
@@ -101,15 +102,15 @@ internal static class RaceWeapons
         missile.gLimit = 9;
         missile.maxTurnRate = 5;
         missile.motors[0].thrust = 60000;
-        missile.motors[0].burnTime = 8;
-        missile.motors[0].fuelMass = 120;
-        missile.motors[1].thrust = 24000;
-        missile.motors[1].burnTime = 90;
-        missile.motors[1].fuelMass = 150;
-        missile.motors[1].topSpeed = 1900;
+        missile.motors[0].burnTime = 5;
+        missile.motors[0].fuelMass = 75;
+        missile.motors[1].thrust = 12000;
+        missile.motors[1].burnTime = 55;
+        missile.motors[1].fuelMass = 85;
+        missile.motors[1].topSpeed = 1180;
         ShowWholeBurn(missile);
         missile.info.targetRequirements.minRange = 8000;
-        missile.info.targetRequirements.maxRange = 200000;
+        missile.info.targetRequirements.maxRange = 50000;
         missile.info.effectiveness = new RoleIdentity { antiAir = 0.2f };
         var seeker = unit.unitPrefab.GetComponent<ARHSeeker>();
         seeker.loftAmount = 0.3f;
@@ -125,7 +126,7 @@ internal static class RaceWeapons
     static MissileDefinition AsatMissile(MissileDefinition stock)
     {
         MissileDefinition unit = Weapon(stock, "SF_AsatMissile", "ASM-9A Mjolnir", "ASM-9A", AsatLength, AsatWidth, AsatMass, 18,
-            $"Antisatellite missile, one to a jet. It launches only above {CentreCarrier.LeastFeet:N0} ft with the nose at least {CentreCarrier.LeastNose:F0} degrees above the horizon. Its seeker is on from launch and gets no help from the jet, so it has to see the target before it leaves: within {CentreCarrier.MostOffTarget:F0} degrees of the nose. The Ifrit carries it on its back, in place of the inner pylons, and can't launch it above 5 g. The Revoker carries it under its belly, in place of the wing pylons. Hits satellites in orbit and climbing orbital rockets up to 200 km away by direct impact, steering on thrusters above the air. It ignores everything else.");
+            "One per jet. Targets only climbing rockets and satellites. Wait for OPTIMAL or the missile will fall short. A nearby rocket needs no loft. For a satellite, build speed and climb towards it. The Ifrit and F-22E carry it on top in place of the Ifrit's inner pylons or the F-22E's outer pair. Underneath, it replaces the Revoker's wing pylons, the Eclipse's main bays or both weapon bays on the FS-3 Ternion.");
         GameObject prefab = unit.unitPrefab;
         Object.DestroyImmediate(prefab.GetComponent<ARHSeeker>());
         prefab.AddComponent<AsatSeeker>().missile = prefab.GetComponent<Missile>();
@@ -134,16 +135,16 @@ internal static class RaceWeapons
         missile.mass = AsatMass;
         missile.finArea = 0.05f * heavier;
         missile.torque = 0;
-        missile.motors[0].thrust = 90000 * heavier;
-        missile.motors[0].burnTime = 18;
+        missile.motors[0].thrust = 75000 * heavier;
+        missile.motors[0].burnTime = 14;
         missile.motors[0].fuelMass = 200 * heavier;
-        missile.motors[1].thrust = 12000 * heavier;
-        missile.motors[1].burnTime = 60;
+        missile.motors[1].thrust = 9000 * heavier;
+        missile.motors[1].burnTime = 35;
         missile.motors[1].fuelMass = 60 * heavier;
         missile.motors[1].topSpeed = 3000;
         ShowWholeBurn(missile);
         missile.info.targetRequirements.minRange = 5000;
-        missile.info.targetRequirements.maxRange = 200000;
+        missile.info.targetRequirements.maxRange = CentreCarrier.SatelliteRange;
         missile.info.targetRequirements.minAlignment = 60;
         missile.info.effectiveness = default;
         return unit;
@@ -151,15 +152,14 @@ internal static class RaceWeapons
 
     /// <summary>The game works out a range from a missile's motors and drag, which comes to thousands of kilometres above the air.</summary>
     [HarmonyPatch(typeof(Missile), nameof(Missile.CalcRange))]
-    static class AsatRange
+    static class MissileRange
     {
         static void Postfix(Missile __instance, ref float __result, ref float noEscapeDistance)
         {
-            if (__instance.info == asat.info)
-            {
-                __result = Mathf.Min(__result, asat.info.targetRequirements.maxRange);
-                noEscapeDistance = Mathf.Min(noEscapeDistance, __result);
-            }
+            if (__instance.info == asat.info) __result = CentreCarrier.SightRange;
+            else if (__instance.info == loft.info) __result = Mathf.Min(__result, loft.info.targetRequirements.maxRange);
+            else return;
+            noEscapeDistance = Mathf.Min(noEscapeDistance, __result);
         }
     }
 

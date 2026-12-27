@@ -21,6 +21,7 @@ public sealed class LaunchPad : NetworkBehaviour
     LaunchState state;
     byte announced;
     int launches;
+    internal LaunchIntercept? Intercept { get; private set; }
     /// <summary>Mission time from which the side may launch again, and how long the match had run before the mission began.</summary>
     float nextLaunch, ranBefore;
     SideLosses losses = null!;
@@ -63,7 +64,11 @@ public sealed class LaunchPad : NetworkBehaviour
         RaceHud.PadsChanged();
     }
 
-    void OnDisable() => All.Remove(this);
+    void OnDisable()
+    {
+        EndIntercept();
+        All.Remove(this);
+    }
 
     void Start()
     {
@@ -186,6 +191,8 @@ public sealed class LaunchPad : NetworkBehaviour
         nextLaunch = Now + rules.BetweenLaunches;
         state.Payload = payload;
         rocket = NetworkSceneSingleton<Spawner>.i.SpawnBuilding(RaceUnits.PadRocket.unitPrefab, transform.GlobalPosition(), transform.rotation, Side, null, UnitName("PadRocket"), false, null);
+        if (rules.AIIntercepts)
+            Intercept = LaunchIntercept.Scramble(this, launches == 1);
         Enter(LaunchStage.OnPad, secondsOnPad, LaunchEvent.RolledOut);
     }
 
@@ -193,6 +200,7 @@ public sealed class LaunchPad : NetworkBehaviour
     {
         ServerObjectManager.Destroy(rocket!.gameObject);
         rocket = OrbitalAscent.Launch(transform, Side!, UnitName("Rocket"), rules.Climb, secondsToOrbit);
+        if (Intercept != null) Intercept.Rocket = rocket;
         Enter(LaunchStage.Climbing, secondsToOrbit, LaunchEvent.LiftedOff);
     }
 
@@ -238,6 +246,7 @@ public sealed class LaunchPad : NetworkBehaviour
 
     void Enter(LaunchStage stage, float seconds, LaunchEvent raised)
     {
+        if (stage == LaunchStage.Deploying) EndIntercept();
         state.Stage = stage;
         state.StageEnds = Now + seconds;
         Raise(raised);
@@ -252,6 +261,7 @@ public sealed class LaunchPad : NetworkBehaviour
 
     void End(LaunchEvent raised)
     {
+        EndIntercept();
         state.Stage = LaunchStage.Waiting;
         state.StageEnds = 0;
         Raise(raised);
@@ -263,6 +273,12 @@ public sealed class LaunchPad : NetworkBehaviour
         state.EventCount++;
         SetDirtyBit(1);
         Changed(announce: true);
+    }
+
+    void EndIntercept()
+    {
+        Intercept?.StopListening();
+        Intercept = null;
     }
 
     /// <summary>

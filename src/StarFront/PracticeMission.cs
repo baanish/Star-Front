@@ -31,32 +31,35 @@ internal sealed class PracticeMission
         RevokerEscort = { "gun_20mm_internal", "AAM4_double_internal_compact", Scimitars, "AAM2_single" };
 
     const string Escort = "\n\nJoin Primeva to launch it: you start about 14 km from the pad in an FS-12 Revoker with Scimitars. ";
+    const string Protect = "If nobody joins Boscali, stop its fighter before it fires about 7 minutes 45 seconds after rollout. Look 60 km from the pad on bearing 350°.";
     const string West = "\n\nJoin Boscali to stop it: you start 78 km north of the pad, outside the reach of its air defences, in ";
     const string NearLahar = "\n\nJoin Boscali to stop it: you start 60 km west of Lahar, in ";
+    const string Ahead = " Fire a Bifrost from ahead of the climbing rocket, within 50 km and with at least 90 seconds to orbit.";
+    const string PadAttack = "a KR-67 Ifrit with two Tusko-B and two AAM-44 Bifrosts. To target the rocket on its pad with a Tusko-B, someone on your side must fly within 3 km of it." + Ahead;
 
-    static readonly string Climb = $" To launch it, climb above {CentreCarrier.LeastFeet:N0} ft with the nose at least {CentreCarrier.LeastNose:F0} degrees above the horizon. Its seeker has to see the target before it leaves, so point within {CentreCarrier.MostOffTarget:F0} degrees of it. Climb while it is still far ahead, because from underneath you can't.";
+    const string Climb = " For a satellite, get within 120 km and climb past 60,000 ft with your nose at least 20 degrees up and within 15 degrees of the target. Wait for OPTIMAL or the missile will fall short.";
 
     static readonly PracticeMission[] Launches =
     {
         new("2 - Radar rocket rolls out", LaunchStage.Waiting, Payload.Recon, IfritPadAttack,
             "Primeva's rocket with a Heimdall radar satellite reaches its pad two and a half minutes after the start, stands there for seven, then climbs across the map for five."
-            + Escort + "Keep attackers off the rocket until it is away." + West + "a KR-67 Ifrit with two Tusko-B for the rocket on its pad and two AAM-44 Bifrost for the climb. Someone on your side has to fly within 3 km of the rocket before it can be targeted on its pad."),
+            + Escort + Protect + West + PadAttack),
         new("3 - Radar rocket lifts off", LaunchStage.OnPad, Payload.Recon, IfritMjolnir,
             "Primeva's rocket with a Heimdall radar satellite is on its pad and lifts off two and a half minutes after the start. It crosses the map and reaches orbit over Lahar five minutes later."
-            + Escort + "Follow it up. Once in orbit, Heimdall reports enemy aircraft and ships inside its radar circle every 15 seconds." + West + "a KR-67 Ifrit with one ASM-9A Mjolnir. Shoot during the climb or catch Heimdall in the 40 seconds before it leaves the map." + Climb + " Stay below 5 g."),
+            + Escort + "Follow it up. Once in orbit, Heimdall reports enemy aircraft and ships inside its radar circle every 15 seconds." + West + "a KR-67 Ifrit with one ASM-9A Mjolnir. Close in and point at the climbing rocket. You can fire from level flight when the sight says OPTIMAL." + Climb),
         new("4 - Heimdall reaches orbit", LaunchStage.Climbing, Payload.Recon, RevokerMjolnir,
             "Primeva's rocket is halfway through its climb. Heimdall reaches orbit over Lahar, leaves the map and returns on another line."
-            + Escort + "Open the map once it is up. Every 15 seconds Heimdall reports enemy aircraft and ships inside its radar circle." + NearLahar + "an FS-12 Revoker with one ASM-9A Mjolnir, for the satellite. Fly away from Lahar at full throttle. Turn back as the rocket nears orbit and build speed in level flight before climbing. You can hit Heimdall even while it is off the map." + Climb),
+            + Escort + "Open the map once it is up. Every 15 seconds Heimdall reports enemy aircraft and ships inside its radar circle." + NearLahar + "an FS-12 Revoker with one ASM-9A Mjolnir. Fly level at full throttle on heading 135 and turn left to 045 at 1:20. At 3:05 climb towards Heimdall and fire when you see OPTIMAL around 4:00, even off the map."),
         new("5 - Strike rocket rolls out", LaunchStage.Waiting, Payload.Strike, IfritPadAttack,
             "Primeva has lost half of its ballistic launchers and it is nearly minute 50. Its rocket with a Gungnir strike satellite reaches the pad two and a half minutes after the start, stands there for seven, then climbs across the map for five. The rods land on Lahar Airbase five minutes after that."
-            + Escort + "Keep attackers off the rocket until it is away." + West + "a KR-67 Ifrit with two Tusko-B for the rocket on its pad and two AAM-44 Bifrost for the climb. Someone on your side has to fly within 3 km of the rocket before it can be targeted on its pad."),
+            + Escort + Protect + West + PadAttack),
         new("6 - Strike rocket lifts off", LaunchStage.OnPad, Payload.Strike, RevokerBifrost,
             "Primeva's rocket with a Gungnir strike satellite is on its pad and lifts off two and a half minutes after the start. It crosses the map and reaches orbit over Lahar five minutes later, and the rods land on Lahar Airbase five minutes after that."
-            + Escort + "Follow it up." + West + "an FS-12 Revoker with two AAM-44 Bifrost. They reach the rocket in its climb, not the satellite."),
+            + Escort + "Follow it up." + West + "an FS-12 Revoker with two AAM-44 Bifrosts. They can't reach the satellite." + Ahead),
         new("7 - Gungnir strikes", LaunchStage.Deploying, Payload.Strike, IfritMjolnir,
             "Primeva's Gungnir strike satellite is in orbit over Lahar and its rods land on Lahar Airbase two and a half minutes after the start."
             + "\n\nJoin Primeva to watch it land: you start 52 km south of Lahar in an FS-12 Revoker with Scimitars. Lahar's radar missiles reach 50 km."
-            + NearLahar + "a KR-67 Ifrit with one ASM-9A Mjolnir." + Climb + " Stay below 5 g. Fly straight in and start the climb within the first minute, or the rods are away before you can launch."),
+            + NearLahar + "a KR-67 Ifrit with one ASM-9A Mjolnir. Fly straight in at full throttle and start a steep climb towards Gungnir at 0:30. Fire as soon as the sight says OPTIMAL above 60,000 ft."),
     };
 
     readonly string name, briefing;
@@ -70,6 +73,10 @@ internal sealed class PracticeMission
 
     /// <summary>The practice launch being played, or null in every other mission.</summary>
     internal static PracticeMission? Current => Launches.FirstOrDefault(launch => launch.name == MissionManager.CurrentMission?.Name);
+
+    internal bool PlayerDefends(FactionHQ launcher, FactionHQ enemy) =>
+        stage == LaunchStage.Waiting && launcher.faction.factionName == Launcher &&
+        launcher.factionPlayers.Count > 0 && enemy.factionPlayers.Count == 0;
 
     [HarmonyPatch(typeof(MissionManager), nameof(MissionManager.StartMission))]
     static class Restart
@@ -155,7 +162,7 @@ internal sealed class PracticeMission
             faction = side,
             globalPosition = new GlobalPosition(x + 300 * (given % 8), height, z),
             rotation = Quaternion.Euler(0, heading, 0),
-            startingSpeed = 250,
+            startingSpeed = !launching && stage == LaunchStage.Deploying ? 400 : 250,
             savedLoadout = new SavedLoadout { Selected = load.Select(key => (SavedMount)new SavedWeaponMount(key)).ToList() },
         };
     }

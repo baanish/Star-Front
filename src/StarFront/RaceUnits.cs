@@ -27,7 +27,7 @@ internal static class RaceUnits
     /// <summary>The share of the stock motor's light kept, so the base of the rocket isn't lit as if it were burning.</summary>
     const float LightShare = 0.2f;
 
-    /// <summary>Under this blast yield the game's point defences leave a missile alone, so launches are the players' to stop.</summary>
+    /// <summary>Under this blast yield the game's point defences leave a missile without a target alone.</summary>
     const float IgnoredByPointDefence = 300f;
 
     /// <summary>A climbing rocket is a thin tank of fuel, so any one air-to-air missile that hits it is enough.</summary>
@@ -70,6 +70,15 @@ internal static class RaceUnits
         AddMissing(__instance.buildings, Pad, PadRocket);
         AddMissing(__instance.missiles, Rocket, EyeballMk3, StrikeSatellite, Impactor);
         RaceWeapons.Register(__instance);
+    }
+
+    [HarmonyPatch(typeof(EncyclopediaBrowser), nameof(EncyclopediaBrowser.SelectMissiles))]
+    static class HideMissionObjects
+    {
+        static void Postfix(EncyclopediaBrowser __instance)
+        {
+            __instance.browseList.RemoveAll(unit => unit == Rocket || unit == EyeballMk3 || unit == StrikeSatellite || unit == Impactor);
+        }
     }
 
     internal static void AddMissing<T>(List<T> list, params T[] added)
