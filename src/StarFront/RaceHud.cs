@@ -105,7 +105,7 @@ public sealed class RaceHud : MonoBehaviour
             string what = pad.State.Stage switch
             {
                 LaunchStage.OnPad => "rocket on the pad, launch in",
-                LaunchStage.Climbing => "rocket climbing, orbit in",
+                LaunchStage.Climbing => $"rocket carrying {LaunchAnnouncer.Satellite(pad.State)}, orbit in",
                 LaunchStage.Falling => "strike falling, impact in",
                 _ => $"{LaunchAnnouncer.Strike} in orbit, impact in",
             };

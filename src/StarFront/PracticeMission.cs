@@ -26,9 +26,10 @@ internal sealed class PracticeMission
     /// <summary>What each jet carries, in the order of its pylons.</summary>
     static readonly string[] IfritMjolnir = { "autocannon_27mm_internal", "AAM4_triple_internal", "AAM2_triple_internal", "AAM3_single_internal", Mjolnir, Scimitars, "" },
         IfritPadAttack = { "autocannon_27mm_internal", "AAM4_triple_internal", "AAM2_triple_internal", "AAM3_single_internal", Bifrost, "AShM3_single", "" },
-        RevokerMjolnir = { "gun_20mm_internal", "AAM4_double_internal_compact", Mjolnir, "AAM2_single" },
         RevokerBifrost = { "gun_20mm_internal", "AAM4_double_internal_compact", Bifrost, "AAM2_single" },
         RevokerEscort = { "gun_20mm_internal", "AAM4_double_internal_compact", Scimitars, "AAM2_single" };
+    internal static readonly string[] RevokerMjolnir = { "gun_20mm_internal", "AAM4_double_internal_compact", Mjolnir, "AAM2_single" };
+    internal static bool IsPractice => MissionManager.CurrentMission?.Name.StartsWith(Prefix) == true;
 
     const string Escort = "\n\nJoin Primeva to launch it: you start about 14 km from the pad in an FS-12 Revoker with Scimitars. ";
     const string Protect = "If nobody joins Boscali, stop its fighter before it fires about 7 minutes 45 seconds after rollout. Look 60 km from the pad on bearing 350°.";

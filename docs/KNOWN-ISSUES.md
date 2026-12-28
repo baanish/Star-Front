@@ -1,6 +1,6 @@
 # Known issues and bug reports
 
-Star Front 0.1.6 is an early version. Most testing so far was automated and few people have played it, so expect bugs and rough balance.
+Star Front 0.1.7 is an early version. Most testing so far was automated and few people have played it, so expect bugs and rough balance.
 
 ## Things you may run into
 
@@ -20,7 +20,7 @@ Star Front 0.1.6 is an early version. Most testing so far was automated and few 
 - Frame rate on slower PCs in a long match.
 - AI fighters against a strike rocket, or against a side's second and later rockets.
 - Taking off from a runway in the FS-3 Ternion with a Mjolnir. The guide's 12 degrees comes from measurements.
-- Star Front alongside other mods, apart from the FS-41 Eclipse 1.2.5, F-22E Strike Raptor 1.0.6, and FS-3 Ternion 1.1.1.
+- Star Front alongside other mods, apart from the FS-41 Eclipse 1.2.5, F-22E Strike Raptor 1.0.6, FS-3 Ternion 1.1.1, and Baanish Industries 0.1.0.
 - Linux and Steam Deck.
 - Blueprinter versions other than 2.2.2, and game versions other than 0.35.4.
 

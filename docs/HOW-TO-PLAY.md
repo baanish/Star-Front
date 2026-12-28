@@ -6,7 +6,7 @@ You don't need to trigger launches yourself. The server sends up each side's roc
 
 ## The two rockets
 
-Boscali launches from a pad beside Lahar Airbase, and Primeva launches from Turowicz Spaceport.
+Boscali launches from a pad beside Lahar Airbase, and Primeva launches from Turowicz Spaceport. With Baanish Industries installed, each pad in the main mission has a Birdshot truck defending it.
 
 | | Radar rocket | Strike rocket |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Once a rocket reaches its pad, that side has to wait 30 minutes before its next 
 
 Each side can only have one Heimdall at a time; if it loses its Heimdall, it can launch another. While a side can launch a strike, its next rocket carries Gungnir.
 
-Everyone gets a message when a rocket reaches its pad, lifts off, reaches orbit, or is destroyed, and a countdown at the top of the screen tracks the time to liftoff, orbit, and impact.
+Everyone gets a message when a rocket reaches its pad, lifts off, reaches orbit, or is destroyed, and a countdown at the top of the screen tracks the time to liftoff, orbit, and impact. During the climb it tells you which satellite the rocket carries: Heimdall or Gungnir.
 
 ## Stop a launch
 
@@ -28,7 +28,7 @@ Everyone gets a message when a rocket reaches its pad, lifts off, reaches orbit,
 | Climbing | 5 minutes | A Scimitar in the first 30 seconds, the new AAM-44 Bifrost (allow at least a minute and a half before orbit), or the new ASM-9A Mjolnir. One hit is enough. |
 | In orbit | Heimdall: until it is destroyed. Gungnir: about 4 minutes 50 seconds before it drops its rods | Only the ASM-9A Mjolnir. |
 
-Your side's AI tries to send one fighter after each enemy rocket, but it doesn't always get through, and it doesn't go after rockets on the pad or satellites. In tests, air defences never fired at a climbing rocket. Stopping one yourself pays well: $50M for a rocket on its pad, and $100M for a climbing rocket or a satellite, split if several players did the damage.
+In the main mission, your side's AI tries to send one fighter after each climbing enemy rocket and one after each enemy satellite. It leaves rockets on the pad to you. In tests, air defences never fired at a climbing rocket. Stopping one yourself pays well: $50M for a rocket on its pad, and $100M for a climbing rocket or a satellite, split if several players did the damage.
 
 Right after liftoff, the rocket climbs steeply and reaches 65,000 ft in about a minute. From there it crosses the whole map and reaches orbit over the other side's base at about 200,000 ft. Your side can see and target it the whole way up.
 
@@ -87,6 +87,8 @@ Once your side spots the fighter, your AI tries to send one of its own after it.
 
 Boscali sends a Vortex and Primeva an Ifrit, from stock if there's one to spare or bought if there isn't. If a side can't afford that, it tries a Revoker, and if it can't afford that either, nobody comes.
 
+In the main mission, the enemy takes a Revoker from stock or buys one and arms it with one Mjolnir. It gets one try per satellite. Your side sends a Vortex or an Ifrit to stop it, with a Revoker as a fallback. For Heimdall, both jets leave when it reaches orbit. For Gungnir, they leave about two and a half minutes before orbit, but the Revoker waits until Gungnir is in orbit to fire. If the rocket is shot down first, both jets turn back.
+
 ## Find a satellite
 
 You can't target a satellite until your side has found it. The game announces when a satellite reaches orbit, not where it goes next.
@@ -130,4 +132,4 @@ In Practice 2 and 5, joining Primeva with nobody on Boscali brings an enemy AI f
 
 ## Change the rules
 
-Close the game before editing `BepInEx/config/com.baanish.nuclearoption.starfront.cfg`. The launch times and conditions are listed there, with the line above each setting explaining what it does. Set `AIIntercepts` to `false` to stop the AI from sending fighters to attack and defend rockets. In multiplayer, only the host's file counts.
+Close the game before editing `BepInEx/config/com.baanish.nuclearoption.starfront.cfg`. The launch times and conditions are listed there, with the line above each setting explaining what it does. Set `AIIntercepts` to `false` to stop the AI from sending fighters to attack and defend rockets and satellites. In multiplayer, only the host's file counts.

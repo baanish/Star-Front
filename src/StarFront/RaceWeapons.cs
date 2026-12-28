@@ -19,6 +19,7 @@ internal static class RaceWeapons
 
     static WeaponMount loft = null!, asat = null!;
     internal static WeaponMount Bifrost => loft;
+    internal static WeaponMount Mjolnir => asat;
     static MissileDefinition loftMissile = null!, asatMissile = null!;
 
     public static void Register(Encyclopedia game)

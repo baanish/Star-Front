@@ -142,6 +142,7 @@ static class CentreCarrier
 
     const string Optimal = "OPTIMAL";
     internal const float SatelliteRange = 120000;
+    static Aircraft? sightJet;
     static Unit? sightTarget;
     static int sightFrame;
     static GlobalPosition sightAim;
@@ -175,11 +176,14 @@ static class CentreCarrier
         return Optimal;
     }
 
+    internal static bool CanFire(Aircraft jet, Unit target, GlobalPosition fix) => Cue(jet, target, fix) == Optimal;
+
     static string Sight(Aircraft jet, Unit target)
     {
         GlobalPosition position = default;
         string cue = jet.NetworkHQ.IsTargetBeingTracked(target) && jet.NetworkHQ.TryGetKnownPosition(target, out position)
             ? Cue(jet, target, position) : "NO TRACK";
+        sightJet = jet;
         sightTarget = target;
         sightFrame = Time.frameCount;
         sightAim = cue == Optimal ? position : default;
@@ -198,7 +202,7 @@ static class CentreCarrier
             // The rail ignores the stock aimpoint. Send the sighted position only for an optimal shot.
             if (jet.LocalSim)
             {
-                if (sightTarget != target || sightFrame < Time.frameCount - 1) Sight(jet, target);
+                if (sightJet != jet || sightTarget != target || sightFrame < Time.frameCount - 1) Sight(jet, target);
                 aimpoint = sightAim;
             }
 

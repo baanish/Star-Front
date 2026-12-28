@@ -2,13 +2,13 @@
 
 Star Front adds an orbital race to Nuclear Option's Cold Front mission. Both sides launch satellites from pads on Inverno Highlands: an Eyeball MkIII - Heimdall radar satellite that spots enemy aircraft and ships on the map, and late in the war a Gungnir strike satellite that can knock out an airbase. You can blow up the enemy rocket on its pad, shoot it down as it climbs, or intercept the satellite in orbit.
 
-Version 0.1.6 is an early build and needs testing by real players.
+Version 0.1.7 is an early build and needs testing by real players.
 
 [Install](docs/INSTALL.md) | [How to play](docs/HOW-TO-PLAY.md) | [Known issues and bug reports](docs/KNOWN-ISSUES.md) | [Credits](docs/CREDITS.md)
 
 ## How a launch works
 
-The server handles launches automatically for every side with a launch pad, whether players or AI hold it. Boscali's pad sits between the lines of Lahar Airbase's two runways, linked to Lahar by a road in the map's own materials, and Primeva launches from Turowicz Spaceport. Both sites reuse the game's own orbital rocket and launch complex, pulled from your installed game when the mod runs. Each pad has a laser, an Anvil, and two infrared missile vehicles beside it, with the base's own air defences covering the rest.
+The server handles launches automatically for every side with a launch pad, whether players or AI hold it. Boscali's pad sits between the lines of Lahar Airbase's two runways, linked to Lahar by a road in the map's own materials, and Primeva launches from Turowicz Spaceport. Both sites reuse the game's own orbital rocket and launch complex, pulled from your installed game when the mod runs. Each pad has a laser, an Anvil, and two infrared missile vehicles beside it, with the base's own air defences covering the rest. With Baanish Industries installed, each pad in the main mission also gets a Birdshot truck.
 
 | | Recon | Strike |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ A rocket stands on its pad for seven minutes, then climbs for five minutes acros
 - **Climbing:** a Scimitar can hit it right after liftoff. The new AAM-44 Bifrost, a lofting air-to-air missile, reaches a climbing rocket from up to 50 km away. Give it at least a minute and a half before orbit. You can also use the ASM-9A Mjolnir.
 - **In orbit:** only the ASM-9A Mjolnir antisatellite missile can hurt a satellite.
 
-The AI goes after rockets too. When a rocket rolls out, the other side tries to send a fighter with two Bifrosts to shoot it down as it climbs, and the launching side tries to send one of its own to [stop that fighter](docs/HOW-TO-PLAY.md#defend-your-launch) once it's spotted.
+The AI goes after rockets too. When a rocket rolls out, the other side tries to send a fighter with two Bifrosts to shoot it down as it climbs, and the launching side tries to send one of its own to [stop that fighter](docs/HOW-TO-PLAY.md#defend-your-launch) once it's spotted. In the main mission, the AI also sends a Revoker with a Mjolnir after each enemy satellite if it can afford one. Look out for a fighter defending it.
 
 Each jet carries one Mjolnir. On the Ifrit it rides on the back in place of the inner pylons, and on the Revoker it hangs under the belly in place of the wing pylons. Three modded jets can carry it too: the [FS-41 Eclipse, F-22E Strike Raptor, and FS-3 Ternion](docs/HOW-TO-PLAY.md#modded-jets).
 

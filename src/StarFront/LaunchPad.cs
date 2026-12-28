@@ -22,6 +22,8 @@ public sealed class LaunchPad : NetworkBehaviour
     byte announced;
     int launches;
     internal LaunchIntercept? Intercept { get; private set; }
+    internal LaunchIntercept? SatelliteIntercept { get; private set; }
+    SatelliteClimb? inboundStrike;
     /// <summary>Mission time from which the side may launch again, and how long the match had run before the mission began.</summary>
     float nextLaunch, ranBefore;
     SideLosses losses = null!;
@@ -67,6 +69,7 @@ public sealed class LaunchPad : NetworkBehaviour
     void OnDisable()
     {
         EndIntercept();
+        SatelliteIntercept?.StopListening();
         All.Remove(this);
     }
 
@@ -88,6 +91,7 @@ public sealed class LaunchPad : NetworkBehaviour
 
         rules = RaceRules.Read();
         RemoveStockRocket();
+        LaunchComplex.PlaceBirdshot(transform, Side);
         losses = new SideLosses(Side);
         var tick = new WaitForSeconds(TickSeconds);
         yield return tick;
@@ -149,10 +153,16 @@ public sealed class LaunchPad : NetworkBehaviour
                 LiftOff(rules.Climb);
                 break;
             case LaunchStage.Climbing when Lost(rocket):
+                inboundStrike = null;
                 End(LaunchEvent.ShotDown);
                 break;
             case LaunchStage.Climbing when timeUp:
                 ReachOrbit();
+                break;
+            case LaunchStage.Climbing when state.Payload == Payload.Strike && inboundStrike == null &&
+                rules.AIIntercepts && !PracticeMission.IsPractice && state.StageEnds - Now <= 150:
+                inboundStrike = new SatelliteClimb(this, rocket!, state.StageEnds - Now);
+                SendSatelliteJets(inboundStrike);
                 break;
             case LaunchStage.Deploying when Lost(rocket):
                 End(LaunchEvent.StrikeLost);
@@ -204,9 +214,22 @@ public sealed class LaunchPad : NetworkBehaviour
         Enter(LaunchStage.Climbing, secondsToOrbit, LaunchEvent.LiftedOff);
     }
 
+    void SendSatelliteJets(SatelliteClimb climb)
+    {
+        SatelliteIntercept?.StopListening();
+        SatelliteIntercept = LaunchIntercept.Scramble(this, false, climb);
+    }
+
     void ReachOrbit()
     {
         Unit satellite = SatelliteOrbit.Insert(rocket!.GlobalPosition(), state.Payload, Side!, UnitName("Satellite"), rules.ReconAway);
+        if (inboundStrike != null)
+        {
+            inboundStrike.ReachOrbit(satellite);
+            inboundStrike = null;
+        }
+        else if (rules.AIIntercepts && !PracticeMission.IsPractice)
+            SendSatelliteJets(new SatelliteClimb(this, satellite));
         ServerObjectManager.Destroy(rocket!.gameObject);
         if (state.Payload == Payload.Strike)
         {

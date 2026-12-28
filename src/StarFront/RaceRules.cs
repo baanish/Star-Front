@@ -28,7 +28,7 @@ internal sealed class RaceRules
         betweenLaunches = config.Bind(launch, "MinutesBetween", 30f, "Minutes from one of a side's rockets reaching its pad to that side's next opportunity.");
         onPad = config.Bind(launch, "PadMinutes", 7f, "Minutes a rocket stands on its pad before liftoff.");
         climb = config.Bind(launch, "ClimbSeconds", 300f, "Seconds from liftoff on one side of the map to orbit over the other.");
-        aiIntercepts = config.Bind(launch, "AIIntercepts", true, "Send one fighter to intercept each climbing rocket and one to defend it when the interceptor is spotted. Each side pays for weapons and buys a fighter if none is spare. Turn off to leave attacks to the game's usual AI and players.");
+        aiIntercepts = config.Bind(launch, "AIIntercepts", true, "Send a fighter against the climbing rocket and a defender once it is spotted. Send a Revoker and a defending fighter 150 seconds before Gungnir reaches orbit or when Heimdall reaches orbit. Each side pays for weapons and buys a fighter if none is spare. Turn off to leave attacks to the game's usual AI and players.");
         fast = config.Bind(test, "FastTimings", false, "Replaces every time above with a short one: recon at 20 s, strike at 60 s, 30 s on the pad, a 60 s climb, 30 s to deploy and 150 s between launches.");
     }
 

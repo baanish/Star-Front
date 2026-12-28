@@ -39,7 +39,7 @@ internal static class LaunchAnnouncer
         };
     }
 
-    static string Satellite(LaunchState state) => state.Payload == Payload.Recon ? Radar : Strike;
+    public static string Satellite(LaunchState state) => state.Payload == Payload.Recon ? Radar : Strike;
 
     public static string Clock(float missionTime)
     {
