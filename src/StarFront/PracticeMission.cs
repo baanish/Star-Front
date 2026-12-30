@@ -106,8 +106,8 @@ internal sealed class PracticeMission
     static JObject FreeFlight(JObject mission)
     {
         JToken settings = mission["missionSettings"]!;
-        settings["description"] = "Fly anything from any base on either side. Nobody attacks, and there is no enemy on the ground or in the air."
-            + "\n\nThe launch pads are beside Lahar Airbase for Boscali and at Turowicz Spaceport for Primeva. Each side's radar rocket reaches its pad 25 minutes in.";
+        settings["description"] = "Fly any aircraft from any base on either side. No enemies in the air or on the ground. Nobody fires."
+            + "\n\nBoscali launches beside Lahar Airbase, Primeva at Turowicz Spaceport. Both radar rockets roll out 25 minutes in.";
         settings["playerStartingRank"] = 6;
         foreach (string emptied in new[] { "vehicles", "ships", "unitGroups", "outcomes" })
         {

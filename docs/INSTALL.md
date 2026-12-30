@@ -31,7 +31,7 @@ Keep only one version of Blueprinter in that folder.
 
 ## 4. Install Star Front
 
-1. Download `StarFront-0.1.7.zip` from the [releases page](../../../releases).
+1. Download `StarFront-0.1.8.zip` from the [releases page](../../../releases).
 2. Open the zip and copy the `StarFront` folder into `BepInEx/plugins`.
 
 Check that these files are in the game folder:

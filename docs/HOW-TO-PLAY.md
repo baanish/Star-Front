@@ -59,7 +59,7 @@ Select a climbing rocket or a satellite and fire when the sight says **OPTIMAL**
 | Your nose | Within 35 degrees of the rocket | At least 20 degrees above the horizon and within 15 degrees of the satellite |
 | Range | 5 to 60 km | 5 to 120 km |
 
-Until then, the sight says what's missing: CLIMB, NOSE UP, POINT CLOSER, CLOSE IN, TOO CLOSE, or NO TRACK when your side has lost sight of the target. TOO LATE means the sight estimates there's too little time before the rocket reaches orbit or Gungnir drops its rods. NO LOCK means the target isn't a climbing rocket or a satellite.
+Until then, the sight says what's missing: CLIMB, NOSE UP, TARGET OUT OF SEEKER CONE, CLOSE IN, TOO CLOSE, or NO TRACK when your side has lost sight of the target. TOO LATE means the sight estimates there's too little time before the rocket reaches orbit or Gungnir drops its rods. NO LOCK means the target isn't a climbing rocket or a satellite.
 
 For a satellite, build speed down low before pulling up, and start climbing while it's still well ahead of you (from underneath, you won't be able to get your nose onto it). The Ifrit's and Revoker's engines cut out before 60,000 ft, so you only get a few seconds up there. Fire near the top and fall back down; the engines start again on their own as you descend.
 
@@ -74,6 +74,8 @@ Three modded jets can carry one Mjolnir and two Bifrosts at the same time. Star 
 | [FS-41 Eclipse](https://github.com/Aryx3D/Aryx-s-FS-41-Eclipse) | 1.2.5 | Under its belly | The main weapon bays | On the wing glove pylons |
 | [F-22E Strike Raptor](https://github.com/Aryx3D/Aryx_F22E_StrikeRaptor) | 1.0.6 | On its back | The outer wing pylons | On the inner wing pylons |
 | [FS-3 Ternion](https://github.com/Primeva2082/ternion) | 1.1.1 | Under its belly | Both weapon bays | On the inner wing pylons |
+
+The eight extra jets in the [KR-67 Ifrit Family](https://github.com/jptecr2314/KR-67-Ifrit-Family) mod (tested with 0.1.17) can each carry one Mjolnir too. As on the Ifrit, it rides on the back in place of the inner wing pylons.
 
 Land the Eclipse gently with a Mjolnir on: a landing hard enough to bottom out the gear can scrape the missile on the runway. In the Ternion, keep the nose below about 12 degrees while the wheels are on the runway for the same reason.
 

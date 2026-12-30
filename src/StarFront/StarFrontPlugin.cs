@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace StarFront;
 
-[BepInPlugin(Guid, "Star Front", "0.1.7")]
+[BepInPlugin(Guid, "Star Front", "0.1.8")]
 [BepInDependency("com.nikkorap.blueprinter")]
 public sealed class StarFrontPlugin : BaseUnityPlugin
 {

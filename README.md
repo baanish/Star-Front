@@ -2,7 +2,7 @@
 
 Star Front adds an orbital race to Nuclear Option's Cold Front mission. Both sides launch satellites from pads on Inverno Highlands: an Eyeball MkIII - Heimdall radar satellite that spots enemy aircraft and ships on the map, and late in the war a Gungnir strike satellite that can knock out an airbase. You can blow up the enemy rocket on its pad, shoot it down as it climbs, or intercept the satellite in orbit.
 
-Version 0.1.7 is an early build and needs testing by real players.
+Version 0.1.8 is an early build and needs testing by real players.
 
 [Install](docs/INSTALL.md) | [How to play](docs/HOW-TO-PLAY.md) | [Known issues and bug reports](docs/KNOWN-ISSUES.md) | [Credits](docs/CREDITS.md)
 
@@ -24,7 +24,7 @@ A rocket stands on its pad for seven minutes, then climbs for five minutes acros
 
 The AI goes after rockets too. When a rocket rolls out, the other side tries to send a fighter with two Bifrosts to shoot it down as it climbs, and the launching side tries to send one of its own to [stop that fighter](docs/HOW-TO-PLAY.md#defend-your-launch) once it's spotted. In the main mission, the AI also sends a Revoker with a Mjolnir after each enemy satellite if it can afford one. Look out for a fighter defending it.
 
-Each jet carries one Mjolnir. On the Ifrit it rides on the back in place of the inner pylons, and on the Revoker it hangs under the belly in place of the wing pylons. Three modded jets can carry it too: the [FS-41 Eclipse, F-22E Strike Raptor, and FS-3 Ternion](docs/HOW-TO-PLAY.md#modded-jets).
+Each jet carries one Mjolnir. On the Ifrit it rides on the back in place of the inner pylons, and on the Revoker it hangs under the belly in place of the wing pylons. Three modded jets can carry it too: the [FS-41 Eclipse, F-22E Strike Raptor, and FS-3 Ternion](docs/HOW-TO-PLAY.md#modded-jets). So can the eight extra jets in the [KR-67 Ifrit Family](docs/HOW-TO-PLAY.md#modded-jets) mod.
 
 Fire when the sight says OPTIMAL; any other time, the missile falls short. For a climbing rocket, that means being 5 to 60 km away with it roughly ahead of you, at any height. For a satellite, you have to climb to at least 60,000 ft (past where the Ifrit's and Revoker's engines go out) and point at it from within 120 km with your nose at least 20 degrees up.
 
@@ -48,7 +48,7 @@ Multiplayer requires the same version of Blueprinter on the server and every cli
 
 ## Build
 
-Needs the .NET 9 SDK, PowerShell 7, and an installed copy of the game with BepInEx.
+Needs the .NET 10 SDK, PowerShell 7, and an installed copy of the game with BepInEx.
 
 ```
 pwsh build/Build.ps1

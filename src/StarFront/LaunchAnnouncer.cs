@@ -33,7 +33,7 @@ internal static class LaunchAnnouncer
             LaunchEvent.ShotDown => $"{pad.SideName} orbital rocket shot down.",
             LaunchEvent.ReachedOrbit => $"{pad.SideName} {Satellite(state)} is in orbit.",
             LaunchEvent.SatelliteLost => $"{pad.SideName} {Radar} destroyed.",
-            LaunchEvent.StrikeLost => $"{pad.SideName} {Strike} destroyed before it could fire.",
+            LaunchEvent.StrikeLost => $"{pad.SideName} {Strike} destroyed before release.",
             LaunchEvent.StrikeReleased => $"{pad.SideName} {Strike} has released its rods.",
             _ => null,
         };

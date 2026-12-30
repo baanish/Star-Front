@@ -179,6 +179,7 @@ internal sealed class LaunchIntercept
             if (order.climb.Returning(jet))
             {
                 order.StopListening();
+                if (CanEvade(__instance)) return true;
                 __instance.pilot.SwitchState(__instance.pilot.AILandingState);
             }
             else if (__instance.currentTarget != null && jet.NetworkHQ.IsTargetBeingTracked(__instance.currentTarget) && UnderAttack(jet))
@@ -190,6 +191,7 @@ internal sealed class LaunchIntercept
             !jet.weaponStations.Exists(s => s.Ammo > 0 && s.WeaponInfo.missile)))
         {
             order.StopListening();
+            if (order.climb != null && CanEvade(__instance)) return true;
             __instance.pilot.SwitchState(__instance.pilot.AILandingState);
             return false;
         }
@@ -265,6 +267,8 @@ internal sealed class LaunchIntercept
         }
         return total;
     }
+
+    static bool CanEvade(AIPilotCombatModes ai) => ai.missileAlerts.Count > 0 && ai.fuelChecker.HasEnoughFuel();
 
     bool StandDown()
     {

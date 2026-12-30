@@ -18,13 +18,26 @@ static class CentreCarrier
     internal const string StrikeRaptor = "Aryx_KingRaptor";
     internal const string Ternion = "P_Trisurface1";
 
+    const string IfritVariant = "JP_KR";
+
+    static readonly (string Pylons, Vector3 Middle, MountedMissile.RailDirection Push, float PushSpeed, float Weight) IfritBack =
+        ("Inner Wing Pylons", new Vector3(0, 1.27f, -0.8f), MountedMissile.RailDirection.Up, 8, 250);
+
     /// <summary>
     /// Where each jet takes it, by prefab: the pylons' name, the missile's middle from the jet's origin in metres, which way
     /// it is pushed clear and at how many metres a second, and the carrier's weight in kilograms, which stays on the jet after the launch.
     /// </summary>
     static readonly Dictionary<string, (string Pylons, Vector3 Middle, MountedMissile.RailDirection Push, float PushSpeed, float Weight)> Places = new()
     {
-        ["Multirole1"] = ("Inner Wing Pylons", new Vector3(0, 1.27f, -0.8f), MountedMissile.RailDirection.Up, 8, 250),
+        ["Multirole1"] = IfritBack,
+        ["JP_KR67_B"] = IfritBack,
+        ["JP_KR67_NGAD"] = IfritBack,
+        ["JP_KR67_U"] = IfritBack,
+        ["JP_KR67_X2"] = IfritBack,
+        ["JP_KR67_Z"] = IfritBack,
+        ["JP_KR67_EKT"] = IfritBack,
+        ["JP_KRB67_A"] = IfritBack with { Pylons = "Wing Pylons 1 (Inner)" },
+        ["JP_KRB67_B"] = IfritBack with { Pylons = "Wing Pylons 1 (Inner)" },
         ["Fighter1"] = ("Wing Pylons", new Vector3(0, -1.5f, 1.85f), MountedMissile.RailDirection.Down, 4, 120),
         [Eclipse] = ("Centreline Pylon", new Vector3(0, -1.234f, 0.15f), MountedMissile.RailDirection.Down, 4, 120),
         [StrikeRaptor] = ("Outer Wing Pylons", new Vector3(0, 1.57f, -2.52f), MountedMissile.RailDirection.Up, 8, 250),
@@ -52,6 +65,31 @@ static class CentreCarrier
         }
     }
 
+    /// <summary>A jet that another mod copies from a listed one inherits its weapon list, and may repeat it on more pylons.</summary>
+    static bool Takes(HardpointSet set)
+    {
+        Unit? jet = set.hardpoints.Count == 0 || set.hardpoints[0].part == null ? null : set.hardpoints[0].part.parentUnit;
+        return jet != null && Places.TryGetValue(jet.definition.unitPrefab.name, out var place) && set.name == place.Pylons;
+    }
+
+    [HarmonyPatch(typeof(WeaponChecker), nameof(WeaponChecker.GetAvailableWeaponsNonAlloc))]
+    static class Offer
+    {
+        static void Postfix(HardpointSet hardpointSet, List<WeaponMount> outAvailable)
+        {
+            if (outAvailable.Contains(mount) && !Takes(hardpointSet)) outAvailable.Remove(mount);
+        }
+    }
+
+    [HarmonyPatch(typeof(WeaponChecker), nameof(WeaponChecker.MountAllowedHardpoint))]
+    static class Allow
+    {
+        static void Postfix(WeaponMount mount, HardpointSet hardpointSet, ref bool __result)
+        {
+            if (__result && mount == CentreCarrier.mount) __result = Takes(hardpointSet);
+        }
+    }
+
     static bool Holds(HardpointSet set) => set.mount.MountType != MountType.Empty && set.mount.WeaponMount == mount;
 
     [HarmonyPatch(typeof(HardpointSet), nameof(HardpointSet.SpawnMounts))]
@@ -59,9 +97,15 @@ static class CentreCarrier
     {
         static bool Prefix(HardpointSet __instance, Aircraft aircraft, Loadout.Mount mount)
         {
-            if (mount.MountType == MountType.Empty || mount.WeaponMount != CentreCarrier.mount || !Places.TryGetValue(aircraft.definition.unitPrefab.name, out var place))
+            if (mount.MountType == MountType.Empty || mount.WeaponMount != CentreCarrier.mount)
             {
                 return true;
+            }
+
+            // The rail has no speed until it is set below, so on a stock pylon the missile would never leave.
+            if (!Places.TryGetValue(aircraft.definition.unitPrefab.name, out var place) || __instance.name != place.Pylons)
+            {
+                return false;
             }
 
             __instance.mount = mount;
@@ -90,7 +134,7 @@ static class CentreCarrier
                 frame.transform.SetParent(carried.transform, false);
                 string jet = aircraft.definition.unitPrefab.name;
                 bool useRevokerBeam = jet is Eclipse or Ternion;
-                RaceUnits.Model(frame, "SF_AsatCarrier_" + (useRevokerBeam ? "Fighter1" : jet),
+                RaceUnits.Model(frame, "SF_AsatCarrier_" + (useRevokerBeam ? "Fighter1" : jet.StartsWith(IfritVariant) ? "Multirole1" : jet),
                     useRevokerBeam ? Quaternion.Euler(0.8f, 0, 0) : Quaternion.identity);
                 frame.SetActive(true);
             }
@@ -141,6 +185,8 @@ static class CentreCarrier
     }
 
     const string Optimal = "OPTIMAL";
+    const string OutsideCone = "TARGET OUT OF SEEKER CONE";
+    static readonly string OutsideConeHint = OutsideCone.Replace(" SEEKER", "\nSEEKER");
     internal const float SatelliteRange = 120000;
     static Aircraft? sightJet;
     static Unit? sightTarget;
@@ -160,7 +206,7 @@ static class CentreCarrier
         float angle = remote ? 5 : 0;
         if (satellite && from.y < 60000 * 0.3048f - (remote ? 300 : 0)) return "CLIMB";
         if (satellite && jet.transform.forward.y < Mathf.Sin((20 - angle) * Mathf.Deg2Rad)) return "NOSE UP";
-        if (Vector3.Angle(offset, jet.transform.forward) > (satellite ? 15 : 35) + angle) return "POINT CLOSER";
+        if (Vector3.Angle(offset, jet.transform.forward) > (satellite ? 15 : 35) + angle) return OutsideCone;
         float range = offset.magnitude;
         if (range < mount.info.targetRequirements.minRange - (remote ? 1500 : 0)) return "TOO CLOSE";
         if (range > Range(target) + (remote ? 1500 : 0)) return "CLOSE IN";
@@ -220,7 +266,8 @@ static class CentreCarrier
     {
         Unit? target = FirstTarget(jet.weaponManager);
         bool ready = AsatSeeker.Hits(target);
-        hint.text = ready ? Sight(jet, target!) : "NO LOCK";
+        string cue = ready ? Sight(jet, target!) : "NO LOCK";
+        hint.text = cue == OutsideCone ? OutsideConeHint : cue;
         hint.enabled = true;
         return ready;
     }
